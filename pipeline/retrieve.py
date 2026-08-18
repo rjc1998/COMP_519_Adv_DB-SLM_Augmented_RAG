@@ -14,6 +14,7 @@ import argparse
 import json
 import math
 import os
+import re
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from typing import Any
@@ -28,6 +29,9 @@ EMBEDDING_DIMENSION = 768
 RETRIEVAL_SQL = """
     SELECT
         chunk_id,
+        corpus_key,
+        external_id,
+        metadata,
         text,
         source_date,
         source_url,
@@ -36,9 +40,19 @@ RETRIEVAL_SQL = """
         chunk_index,
         1 - (embedding <=> %s::vector) AS similarity
     FROM document_chunks
-    ORDER BY embedding <=> %s::vector
+    WHERE corpus_key = %s
+    ORDER BY
+        CASE WHEN external_id = %s THEN 0 ELSE 1 END,
+        embedding <=> %s::vector
     LIMIT %s
 """
+CVE_ID_RE = re.compile(r"\bCVE-\d{4}-\d{4,}\b", re.IGNORECASE)
+
+
+def extract_cve_id(query: str) -> str | None:
+    """Return a normalized CVE identifier explicitly present in a query."""
+    match = CVE_ID_RE.search(query)
+    return match.group(0).upper() if match else None
 
 
 def embedding_device(requested_device: str | None) -> str | None:
@@ -74,6 +88,9 @@ class RetrievedChunk:
     source_title: str
     section_title: str | None
     chunk_index: int
+    corpus_key: str
+    external_id: str
+    metadata: dict[str, Any]
 
 
 class VectorRetriever:
@@ -85,10 +102,14 @@ class VectorRetriever:
         model_name: str = MODEL_NAME,
         device: str = "auto",
         local_files_only: bool = False,
+        corpus_key: str = "cisa_kev",
     ) -> None:
         if not database_url:
             raise ValueError("database_url must not be empty")
         self.database_url = database_url
+        self.corpus_key = corpus_key.strip()
+        if not self.corpus_key:
+            raise ValueError("corpus_key must not be blank")
         self.model = SentenceTransformer(
             model_name,
             device=embedding_device(device),
@@ -119,17 +140,21 @@ class VectorRetriever:
         if not 1 <= k <= 100:
             raise ValueError("k must be between 1 and 100")
         query_vector = self.embed_query(query)
+        exact_cve_id = extract_cve_id(query)
 
         with psycopg.connect(self.database_url, row_factory=dict_row) as connection:
             rows: list[dict[str, Any]] = connection.execute(
                 RETRIEVAL_SQL,
-                (query_vector, query_vector, k),
+                (query_vector, self.corpus_key, exact_cve_id, query_vector, k),
             ).fetchall()
 
         return [
             RetrievedChunk(
                 rank=rank,
                 chunk_id=row["chunk_id"],
+                corpus_key=row["corpus_key"],
+                external_id=row["external_id"],
+                metadata=row["metadata"],
                 text=row["text"],
                 similarity=float(row["similarity"]),
                 source_date=row["source_date"].isoformat(),
@@ -149,6 +174,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--database-url", default=os.getenv("DATABASE_URL"))
     parser.add_argument("--model", default=MODEL_NAME)
+    parser.add_argument("--corpus-key", default="cisa_kev")
     parser.add_argument("--device", default="auto")
     parser.add_argument(
         "--local-files-only",
@@ -171,6 +197,7 @@ def main() -> None:
         model_name=args.model,
         device=args.device,
         local_files_only=args.local_files_only,
+        corpus_key=args.corpus_key,
     )
     results = retriever.retrieve(args.query, args.k)
 

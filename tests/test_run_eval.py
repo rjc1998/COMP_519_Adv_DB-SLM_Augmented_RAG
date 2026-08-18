@@ -25,7 +25,7 @@ class EvaluationPlanningTests(unittest.TestCase):
         self.assertEqual([item["id"] for item in selected], ["unseen_001", "unseen_002"])
 
     def test_k_values_are_unique_and_sorted(self) -> None:
-        self.assertEqual(validate_k_values([10, 1, 5, 1]), [1, 5, 10])
+        self.assertEqual(validate_k_values([7, 1, 5, 1]), [1, 5, 7])
 
     def test_response_ids_are_stable(self) -> None:
         self.assertEqual(response_id("seen_001", "baseline"), "seen_001_baseline")

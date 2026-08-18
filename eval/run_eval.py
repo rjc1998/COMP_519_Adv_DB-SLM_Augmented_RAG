@@ -33,7 +33,7 @@ from pipeline.generate import (
 from pipeline.retrieve import MODEL_NAME, VectorRetriever
 
 
-DEFAULT_K_VALUES = (1, 3, 5, 8, 10)
+DEFAULT_K_VALUES = (1, 3, 5, 7)
 
 
 def load_questions(path: Path) -> list[dict[str, Any]]:

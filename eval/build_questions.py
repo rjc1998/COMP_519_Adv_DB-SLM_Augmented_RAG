@@ -24,42 +24,37 @@ from psycopg.rows import dict_row
 CUTOFF_DATE = date(2023, 3, 31)
 DEFAULT_TEMPLATE = Path("eval/question_generation_prompt.md")
 
-# One chunk per source page increases topical diversity. md5(content_hash) is
-# used only for deterministic ordering, not for cryptographic security.
+# Select source-diverse CVEs deterministically, then include all chunks for each
+# selected CVE so profile and remediation facts can support one question.
 EVIDENCE_SQL = """
-    WITH diverse AS (
-        SELECT
-            chunk_id,
-            text,
-            source_date,
-            source_url,
-            source_title,
-            section_title,
-            ROW_NUMBER() OVER (
-                PARTITION BY source_url
-                ORDER BY md5(content_hash)
-            ) AS source_rank,
-            md5(content_hash) AS stable_order
+    WITH candidates AS (
+        SELECT DISTINCT ON (external_id)
+            external_id,
+            md5(external_id) AS stable_order
         FROM document_chunks
-        WHERE CASE
-            WHEN %s = 'unseen'
-                THEN text ILIKE '%%requiem%%'
-                    OR source_title ILIKE '%%requiem%%'
-            ELSE text NOT ILIKE '%%requiem%%'
-                AND source_title NOT ILIKE '%%requiem%%'
-        END
+        WHERE corpus_key = %s
+          AND metadata->>'era' = %s
+        ORDER BY external_id, stable_order
+    ), selected AS (
+        SELECT external_id, stable_order
+        FROM candidates
+        ORDER BY stable_order
+        LIMIT %s
     )
     SELECT
-        chunk_id,
-        text,
-        source_date,
-        source_url,
-        source_title,
-        section_title
-    FROM diverse
-    WHERE source_rank = 1
-    ORDER BY stable_order
-    LIMIT %s
+        chunks.chunk_id,
+        chunks.external_id,
+        chunks.text,
+        chunks.source_date,
+        chunks.source_url,
+        chunks.source_title,
+        chunks.section_title,
+        chunks.metadata
+    FROM selected
+    JOIN document_chunks AS chunks
+      ON chunks.corpus_key = %s
+     AND chunks.external_id = selected.external_id
+    ORDER BY selected.stable_order, chunks.chunk_index
 """
 
 REQUIRED_FIELDS = {
@@ -77,14 +72,17 @@ def fetch_evidence(
     database_url: str,
     split: str,
     limit: int,
+    corpus_key: str = "cisa_kev",
 ) -> list[dict[str, Any]]:
-    """Return deterministic, source-diverse candidate evidence for one split."""
+    """Return all chunks for deterministic, source-diverse candidate CVEs."""
     if split not in {"seen", "unseen"}:
         raise ValueError("split must be 'seen' or 'unseen'")
     if limit <= 0:
         raise ValueError("limit must be positive")
     with psycopg.connect(database_url, row_factory=dict_row) as connection:
-        rows = connection.execute(EVIDENCE_SQL, (split, limit)).fetchall()
+        rows = connection.execute(
+            EVIDENCE_SQL, (corpus_key, split, limit, corpus_key)
+        ).fetchall()
     return [
         {
             **row,
@@ -221,9 +219,10 @@ def build_parser() -> argparse.ArgumentParser:
     export.add_argument(
         "--evidence-per-split",
         type=int,
-        default=75,
-        help="Candidate chunks supplied for each split (default: 75).",
+        default=60,
+        help="Candidate CVEs per split; all chunks for each CVE are included.",
     )
+    export.add_argument("--corpus-key", default="cisa_kev")
     export.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE)
     export.add_argument(
         "--output",
@@ -247,8 +246,12 @@ def main() -> None:
     if args.command == "export":
         if args.questions_per_split <= 0 or args.evidence_per_split <= 0:
             raise SystemExit("question and evidence counts must be positive")
-        seen = fetch_evidence(args.database_url, "seen", args.evidence_per_split)
-        unseen = fetch_evidence(args.database_url, "unseen", args.evidence_per_split)
+        seen = fetch_evidence(
+            args.database_url, "seen", args.evidence_per_split, args.corpus_key
+        )
+        unseen = fetch_evidence(
+            args.database_url, "unseen", args.evidence_per_split, args.corpus_key
+        )
         prompt = render_prompt(
             args.template.read_text(encoding="utf-8"),
             args.questions_per_split,

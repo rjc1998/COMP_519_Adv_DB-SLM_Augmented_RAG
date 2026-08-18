@@ -1,59 +1,42 @@
-"""Focused unit tests for deterministic preprocessing behavior."""
-
+"""Tests for deterministic CISA/NVD preprocessing behavior."""
 from __future__ import annotations
-
 import unittest
-
-from ingest.preprocess import (
-    NearDuplicateFilter,
-    chunk_section,
-    extract_blocks,
-    normalized_words,
-    split_oversized_block,
-)
+from ingest.preprocess import NearDuplicateFilter, build_document_chunks, chunk_section, cpe_criteria, metric_summary, normalized_words, split_oversized_block, structured_sections
 
 
-class ExtractBlocksTests(unittest.TestCase):
-    def test_extracts_sections_and_removes_boilerplate(self) -> None:
-        html = """
-        <div class="mw-parser-output">
-          <p>Useful introductory paragraph with enough words to retain.</p>
-          <h2><span>Plot</span><span class="mw-editsection">[edit]</span></h2>
-          <p>Grace investigates a mysterious series of deaths at a hotel.</p>
-          <table><tr><td><p>Navigation text must not enter the corpus.</p></td></tr></table>
-          <h2>References</h2><ol><li>A citation that should be removed.</li></ol>
-        </div>
-        """
-        blocks = extract_blocks(html)
-        self.assertEqual([block.section_title for block in blocks], ["Introduction", "Plot"])
-        self.assertNotIn("Navigation", " ".join(block.text for block in blocks))
+def sample_document() -> dict:
+    """Return a compact joined record with each supported metadata family."""
+    return {"corpus_key":"cisa_kev","external_id":"CVE-2024-0001","source_date":"2024-01-10","source_url":"https://nvd.nist.gov/vuln/detail/CVE-2024-0001","source_title":"CVE-2024-0001 — Example Gateway",
+        "kev":{"cveID":"CVE-2024-0001","vendorProject":"Example","product":"Gateway","vulnerabilityName":"Example Remote Code Execution Vulnerability","dateAdded":"2024-01-10","shortDescription":"The gateway permits remote code execution through crafted input.","requiredAction":"Apply vendor mitigations.","dueDate":"2024-01-31","knownRansomwareCampaignUse":"Known","notes":"Review exposed systems.","cwes":["CWE-20"]},
+        "nvd":{"published":"2024-01-01T00:00:00.000","lastModified":"2024-01-11T00:00:00.000","descriptions":[{"lang":"en","value":"Improper input validation permits code execution."}],"metrics":{"cvssMetricV31":[{"cvssData":{"version":"3.1","baseScore":9.8,"baseSeverity":"CRITICAL","vectorString":"CVSS:3.1/AV:N/AC:L"}}]},"weaknesses":[{"description":[{"lang":"en","value":"CWE-20"}]}],"configurations":[{"nodes":[{"cpeMatch":[{"criteria":"cpe:2.3:a:example:gateway:*:*:*:*:*:*:*:*"}]}]}],"references":[{"url":"https://example.com/advisory"}]}}
 
 
-class ChunkSectionTests(unittest.TestCase):
+class StructuredSectionTests(unittest.TestCase):
+    def test_preserves_security_fields_and_provenance(self) -> None:
+        sections=structured_sections(sample_document()); joined=" ".join(x for values in sections.values() for x in values)
+        self.assertIn("Apply vendor mitigations",joined); self.assertIn("base score 9.8",joined); self.assertIn("CWE-20",joined); self.assertIn("cpe:2.3:a:example",joined)
+
+    def test_chunks_include_corpus_id_metadata_and_unseen_era(self) -> None:
+        chunks=list(build_document_chunks(sample_document(),80,150,25,10))
+        self.assertGreaterEqual(len(chunks),2); self.assertTrue(all(c["external_id"]=="CVE-2024-0001" for c in chunks)); self.assertTrue(all(c["metadata"]["era"]=="unseen" for c in chunks))
+        self.assertIn("CWE-20",chunks[0]["metadata"]["cwes"])
+
+    def test_helpers_tolerate_missing_nvd(self) -> None:
+        self.assertEqual(metric_summary(None),[]); self.assertEqual(cpe_criteria(None),[])
+
+
+class ChunkTests(unittest.TestCase):
     def test_overlap_is_carried_between_chunks(self) -> None:
-        paragraphs = [
-            " ".join(f"first{i}" for i in range(40)),
-            " ".join(f"second{i}" for i in range(40)),
-        ]
-        chunks = list(chunk_section(paragraphs, target_words=40, max_words=60, overlap_words=20))
-        self.assertEqual(len(chunks), 2)
-        self.assertTrue(chunks[1].startswith("first20 first21"))
+        paragraphs=[" ".join(f"first{i}" for i in range(40))," ".join(f"second{i}" for i in range(40))]
+        chunks=list(chunk_section(paragraphs,40,60,20)); self.assertEqual(len(chunks),2); self.assertTrue(chunks[1].startswith("first20 first21"))
 
     def test_punctuation_delimited_tokens_obey_maximum(self) -> None:
-        text = ",".join(f"token{i}" for i in range(500))
-        pieces = split_oversized_block(text, max_words=220)
-        self.assertEqual([len(normalized_words(piece)) for piece in pieces], [220, 220, 60])
+        pieces=split_oversized_block(",".join(f"token{i}" for i in range(500)),220)
+        self.assertEqual([len(normalized_words(piece)) for piece in pieces],[220,220,60])
 
-
-class NearDuplicateTests(unittest.TestCase):
     def test_exact_and_near_duplicates_are_rejected(self) -> None:
-        deduplicator = NearDuplicateFilter(threshold=0.75, shingle_size=2)
-        original = "alpha beta gamma delta epsilon zeta eta theta"
-        near_copy = "alpha beta gamma delta epsilon zeta eta iota"
-        self.assertTrue(deduplicator.accept(original)[0])
-        self.assertFalse(deduplicator.accept(original)[0])
-        self.assertFalse(deduplicator.accept(near_copy)[0])
+        dedup=NearDuplicateFilter(.75,2); original="alpha beta gamma delta epsilon zeta eta theta"
+        self.assertTrue(dedup.accept(original)[0]); self.assertFalse(dedup.accept(original)[0]); self.assertFalse(dedup.accept("alpha beta gamma delta epsilon zeta eta iota")[0])
 
 
-if __name__ == "__main__":
-    unittest.main()
+if __name__=="__main__": unittest.main()

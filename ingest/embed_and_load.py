@@ -31,13 +31,16 @@ INSERT_SQL = """
         embedding,
         source_date,
         source_url,
+        corpus_key,
+        external_id,
+        metadata,
         source_title,
         section_title,
         chunk_index,
         content_hash
     )
-    VALUES (%s, %s::vector, %s, %s, %s, %s, %s, %s)
-    ON CONFLICT (content_hash) DO NOTHING
+    VALUES (%s, %s::vector, %s, %s, %s, %s, %s::jsonb, %s, %s, %s, %s)
+    ON CONFLICT (corpus_key, content_hash) DO NOTHING
 """
 
 
@@ -55,6 +58,9 @@ def read_jsonl(path: Path) -> Iterator[dict[str, Any]]:
                 "text",
                 "source_date",
                 "source_url",
+                "corpus_key",
+                "external_id",
+                "metadata",
                 "source_title",
                 "section_title",
                 "chunk_index",
@@ -117,6 +123,9 @@ def insert_batch(
                 vector_literal(embedding),
                 chunk["source_date"],
                 chunk["source_url"],
+                chunk["corpus_key"],
+                chunk["external_id"],
+                json.dumps(chunk["metadata"], ensure_ascii=False),
                 chunk["source_title"],
                 chunk["section_title"],
                 chunk["chunk_index"],

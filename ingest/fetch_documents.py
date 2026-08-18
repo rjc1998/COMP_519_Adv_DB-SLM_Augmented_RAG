@@ -1,275 +1,158 @@
-"""Download a focused Resident Evil Requiem corpus from Fandom.
+"""Fetch CISA KEV records and enrich them with NVD CVE 2.0 data.
 
-The downloader starts from the wiki's curated ``Resident Evil Requiem``
-category and recursively follows subcategories. This is intentionally stricter
-than accepting pages that merely contain words such as "Resident Evil 9".
-
-Raw documents are written as JSON Lines so preprocessing can be repeated
-without downloading the wiki again. Rendered article HTML and revision
-metadata both come from the public MediaWiki API; the preprocessor extracts
-only meaningful headings and paragraphs from that HTML.
+CISA defines the corpus: only vulnerabilities in the authoritative Known
+Exploited Vulnerabilities catalog are retained. Each record is optionally
+enriched from NVD and cached independently, making long rate-limited downloads
+safe to resume. No database writes occur in this stage.
 """
-
 from __future__ import annotations
 
 import argparse
 import json
-import logging
+import os
 import time
-from collections.abc import Iterator
-from datetime import date, datetime
-from itertools import islice
+from datetime import date
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from dotenv import load_dotenv
 
-API_URL = "https://residentevil.fandom.com/api.php"
-ROOT_CATEGORY = "Category:Resident Evil Requiem"
-USER_AGENT = "COMP519-Requiem-RAG/1.0 (educational research project)"
-
-LOGGER = logging.getLogger(__name__)
-
-
-class MediaWikiClient:
-    """Small, dependency-free client for the MediaWiki Action API."""
-
-    def __init__(
-        self,
-        api_url: str = API_URL,
-        request_delay: float = 0.25,
-        max_retries: int = 3,
-    ) -> None:
-        self.api_url = api_url
-        self.request_delay = request_delay
-        self.max_retries = max_retries
-
-    def request(self, parameters: dict[str, Any]) -> dict[str, Any]:
-        """Make one API request, retrying transient network/server failures."""
-        query = urlencode({"format": "json", "formatversion": 2, **parameters})
-        request = Request(f"{self.api_url}?{query}", headers={"User-Agent": USER_AGENT})
-
-        for attempt in range(1, self.max_retries + 1):
-            try:
-                with urlopen(request, timeout=30) as response:  # noqa: S310 - fixed HTTPS API
-                    result = json.load(response)
-                if "error" in result:
-                    raise RuntimeError(f"MediaWiki API error: {result['error']}")
-                time.sleep(self.request_delay)
-                return result
-            except (HTTPError, URLError, TimeoutError) as error:
-                if attempt == self.max_retries:
-                    raise RuntimeError("MediaWiki request failed after retries") from error
-                wait_seconds = 2 ** (attempt - 1)
-                LOGGER.warning("Request failed; retrying in %s second(s)", wait_seconds)
-                time.sleep(wait_seconds)
-
-        raise AssertionError("Retry loop exited unexpectedly")
-
-    def paginated(self, parameters: dict[str, Any]) -> Iterator[dict[str, Any]]:
-        """Yield every result page while following MediaWiki continuation tokens."""
-        continuation: dict[str, Any] = {}
-        while True:
-            response = self.request({**parameters, **continuation})
-            yield response
-            continuation = response.get("continue", {})
-            if not continuation:
-                return
+CISA_KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+CISA_CATALOG_URL = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+NVD_CVE_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+USER_AGENT = "COMP519-KEV-RAG/2.0 educational research"
+CUTOFF = date(2023, 3, 31)
+REQUIRED_KEV_FIELDS = {
+    "cveID", "vendorProject", "product", "vulnerabilityName", "dateAdded",
+    "shortDescription", "requiredAction", "dueDate", "knownRansomwareCampaignUse",
+}
 
 
-def collect_category_pages(
-    client: MediaWikiClient,
-    root_category: str,
-    max_category_depth: int,
-) -> tuple[set[int], set[str]]:
-    """Return main-namespace page IDs found through recursive categories.
-
-    Category membership is the project's topic-relevance filter. Only article
-    pages (namespace 0) are retained; category pages are traversed but are not
-    themselves treated as corpus documents.
-    """
-    page_ids: set[int] = set()
-    visited_categories: set[str] = set()
-    pending: list[tuple[str, int]] = [(root_category, 0)]
-
-    while pending:
-        category, depth = pending.pop()
-        if category in visited_categories:
-            continue
-        visited_categories.add(category)
-        LOGGER.info("Scanning %s (depth %d)", category, depth)
-
-        for response in client.paginated(
-            {
-                "action": "query",
-                "list": "categorymembers",
-                "cmtitle": category,
-                "cmtype": "page|subcat",
-                "cmlimit": "max",
-            }
-        ):
-            for member in response["query"]["categorymembers"]:
-                namespace = member["ns"]
-                if namespace == 0:
-                    page_ids.add(member["pageid"])
-                elif namespace == 14 and depth < max_category_depth:
-                    pending.append((member["title"], depth + 1))
-
-    return page_ids, visited_categories
+def request_json(url: str, headers: dict[str, str] | None = None, retries: int = 4) -> dict[str, Any]:
+    """Download JSON with bounded exponential backoff for transient failures."""
+    request_headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    request_headers.update(headers or {})
+    for attempt in range(retries):
+        try:
+            with urlopen(Request(url, headers=request_headers), timeout=60) as response:  # noqa: S310
+                return json.load(response)
+        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as error:
+            if attempt == retries - 1:
+                raise RuntimeError(f"Failed to download {url}: {error}") from error
+            time.sleep(2**attempt)
+    raise AssertionError("retry loop must return or raise")
 
 
-def batched(values: list[int], size: int = 20) -> Iterator[list[int]]:
-    """Yield fixed-size batches without requiring a third-party utility."""
-    for start in range(0, len(values), size):
-        yield values[start : start + size]
+def validate_kev_catalog(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    """Return KEV entries after validating the catalog's required fields."""
+    vulnerabilities = payload.get("vulnerabilities")
+    if not isinstance(vulnerabilities, list):
+        raise ValueError("CISA payload does not contain a vulnerabilities list")
+    for index, record in enumerate(vulnerabilities):
+        missing = REQUIRED_KEV_FIELDS - record.keys()
+        if missing:
+            raise ValueError(f"CISA record {index} is missing {sorted(missing)}")
+        date.fromisoformat(record["dateAdded"])
+        date.fromisoformat(record["dueDate"])
+    return vulnerabilities
 
 
-def fetch_documents(
-    client: MediaWikiClient,
-    page_ids: set[int],
-    cutoff_date: date,
-    root_categories: list[str] | None = None,
-) -> Iterator[dict[str, Any]]:
-    """Yield parsed pages whose latest revision is after ``cutoff_date``."""
-    for page_id_batch in batched(sorted(page_ids)):
-        response = client.request(
-            {
-                "action": "query",
-                "pageids": "|".join(str(page_id) for page_id in page_id_batch),
-                "prop": "info|revisions",
-                "inprop": "url",
-                "rvprop": "ids|timestamp",
-            }
-        )
-        for page in response["query"]["pages"]:
-            revisions = page.get("revisions", [])
-            if not revisions:
-                continue
-
-            revision = revisions[0]
-            revision_time = datetime.fromisoformat(
-                revision["timestamp"].replace("Z", "+00:00")
-            )
-            if revision_time.date() <= cutoff_date:
-                continue
-
-            # Fandom does not enable MediaWiki's optional TextExtracts API on
-            # this wiki. The core parse API is therefore used to obtain the
-            # rendered content and its authoritative section structure.
-            parsed = client.request(
-                {
-                    "action": "parse",
-                    "oldid": revision["revid"],
-                    "prop": "text|sections|revid",
-                }
-            )["parse"]
-
-            yield {
-                "page_id": page["pageid"],
-                "revision_id": revision["revid"],
-                "title": page["title"],
-                "source_url": page["fullurl"],
-                "source_date": revision_time.date().isoformat(),
-                "revision_timestamp": revision_time.isoformat(),
-                "root_categories": root_categories or [ROOT_CATEGORY],
-                "sections": parsed.get("sections", []),
-                "html": parsed["text"],
-            }
+def select_records(records: list[dict[str, Any]], limit: int | None, balanced: bool) -> list[dict[str, Any]]:
+    """Select a deterministic full or cutoff-balanced pilot collection."""
+    ordered = sorted(records, key=lambda row: (row["dateAdded"], row["cveID"]), reverse=True)
+    if limit is None:
+        return ordered
+    if not balanced:
+        return ordered[:limit]
+    post = [row for row in ordered if date.fromisoformat(row["dateAdded"]) > CUTOFF]
+    seen = [row for row in ordered if date.fromisoformat(row["dateAdded"]) <= CUTOFF]
+    post_count = (limit + 1) // 2
+    selected = post[:post_count] + seen[: limit - post_count]
+    return sorted(selected, key=lambda row: (row["dateAdded"], row["cveID"]), reverse=True)
 
 
-def parse_iso_date(value: str) -> date:
-    """Parse a command-line ISO date and produce a helpful validation error."""
-    try:
-        return date.fromisoformat(value)
-    except ValueError as error:
-        raise argparse.ArgumentTypeError("expected a date in YYYY-MM-DD format") from error
+def fetch_nvd(cve_id: str, api_key: str | None) -> dict[str, Any] | None:
+    """Fetch one NVD vulnerability, returning None when NVD has no record."""
+    url = f"{NVD_CVE_URL}?{urlencode({'cveId': cve_id})}"
+    headers = {"apiKey": api_key} if api_key else {}
+    payload = request_json(url, headers=headers)
+    vulnerabilities = payload.get("vulnerabilities", [])
+    return vulnerabilities[0].get("cve") if vulnerabilities else None
+
+
+def cached_nvd(cve_id: str, cache_dir: Path, api_key: str | None, delay: float) -> dict[str, Any] | None:
+    """Read an enrichment cache entry or fetch and atomically persist it."""
+    cache_path = cache_dir / f"{cve_id}.json"
+    if cache_path.exists():
+        payload = json.loads(cache_path.read_text(encoding="utf-8"))
+        return payload.get("nvd")
+    nvd = fetch_nvd(cve_id, api_key)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    temporary = cache_path.with_suffix(".tmp")
+    temporary.write_text(json.dumps({"cve_id": cve_id, "nvd": nvd}, ensure_ascii=False), encoding="utf-8")
+    temporary.replace(cache_path)
+    if delay:
+        time.sleep(delay)
+    return nvd
 
 
 def parse_args() -> argparse.Namespace:
-    """Parse command-line options."""
+    """Parse ingestion options."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--root-category",
-        action="append",
-        dest="root_categories",
-        help=(
-            "Category root to crawl; repeat for multiple roots. "
-            f"Default: {ROOT_CATEGORY!r}."
-        ),
-    )
-    parser.add_argument(
-        "--cutoff-date",
-        required=True,
-        type=parse_iso_date,
-        help="Exclude pages whose latest revision is on/before this date.",
-    )
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=Path("data/raw/resident_evil_requiem.jsonl"),
-        help="Destination JSONL file.",
-    )
-    parser.add_argument(
-        "--max-category-depth",
-        type=int,
-        default=4,
-        help="Maximum nested category depth to traverse (default: 4).",
-    )
-    parser.add_argument(
-        "--request-delay",
-        type=float,
-        default=0.25,
-        help="Polite delay in seconds after successful API requests.",
-    )
-    parser.add_argument(
-        "--max-documents",
-        type=int,
-        help="Optional pilot-run limit; omit for the full discovered corpus.",
-    )
+    parser.add_argument("--output", type=Path, default=Path("data/raw/kev_documents.jsonl"))
+    parser.add_argument("--cisa-cache", type=Path, default=Path("data/raw/cisa_kev_catalog.json"))
+    parser.add_argument("--nvd-cache-dir", type=Path, default=Path("data/raw/nvd_cache"))
+    parser.add_argument("--limit", type=int, help="Pilot record limit; omit for the full catalog.")
+    parser.add_argument("--balanced", action="store_true", help="Split a limited pilot across both cutoff eras.")
+    parser.add_argument("--refresh-cisa", action="store_true")
+    parser.add_argument("--skip-nvd", action="store_true")
+    parser.add_argument("--nvd-api-key", default=os.getenv("NVD_API_KEY"))
+    parser.add_argument("--delay", type=float, help="Seconds between uncached NVD calls.")
     return parser.parse_args()
 
 
 def main() -> None:
-    """Discover, filter, and save the raw corpus."""
+    """Build raw, provenance-rich JSONL without touching PostgreSQL."""
+    load_dotenv()
     args = parse_args()
-    if args.max_category_depth < 0:
-        raise SystemExit("--max-category-depth must be non-negative")
-    if args.request_delay < 0:
-        raise SystemExit("--request-delay must be non-negative")
-    if args.max_documents is not None and args.max_documents <= 0:
-        raise SystemExit("--max-documents must be positive")
+    if args.limit is not None and args.limit <= 0:
+        raise SystemExit("--limit must be positive")
+    if args.delay is not None and args.delay < 0:
+        raise SystemExit("--delay cannot be negative")
 
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    client = MediaWikiClient(request_delay=args.request_delay)
-    root_categories = args.root_categories or [ROOT_CATEGORY]
-    page_ids: set[int] = set()
-    categories: set[str] = set()
-    for root_category in root_categories:
-        root_page_ids, root_visited = collect_category_pages(
-            client, root_category, args.max_category_depth
-        )
-        page_ids.update(root_page_ids)
-        categories.update(root_visited)
+    if args.cisa_cache.exists() and not args.refresh_cisa:
+        catalog = json.loads(args.cisa_cache.read_text(encoding="utf-8"))
+    else:
+        catalog = request_json(CISA_KEV_URL)
+        args.cisa_cache.parent.mkdir(parents=True, exist_ok=True)
+        args.cisa_cache.write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    records = select_records(validate_kev_catalog(catalog), args.limit, args.balanced)
+    delay = args.delay if args.delay is not None else (0.7 if args.nvd_api_key else 6.1)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    document_count = 0
-    documents = fetch_documents(client, page_ids, args.cutoff_date, root_categories)
-    if args.max_documents is not None:
-        documents = islice(documents, args.max_documents)
+    enriched = missing = 0
     with args.output.open("w", encoding="utf-8") as output_file:
-        for document in documents:
-            output_file.write(json.dumps(document, ensure_ascii=False) + "\n")
-            document_count += 1
-
-    LOGGER.info(
-        "Saved %d documents from %d categories (%d candidate pages) to %s",
-        document_count,
-        len(categories),
-        len(page_ids),
-        args.output,
-    )
+        for index, kev in enumerate(records, start=1):
+            nvd = None if args.skip_nvd else cached_nvd(kev["cveID"], args.nvd_cache_dir, args.nvd_api_key, delay)
+            enriched += nvd is not None
+            missing += nvd is None
+            output_file.write(json.dumps({
+                "corpus_key": "cisa_kev",
+                "external_id": kev["cveID"],
+                "source_date": kev["dateAdded"],
+                "source_url": CISA_CATALOG_URL,
+                "source_title": f"{kev['cveID']} — {kev['vendorProject']} {kev['product']}",
+                "cisa_catalog_version": catalog.get("catalogVersion"),
+                "cisa_date_released": catalog.get("dateReleased"),
+                "kev": kev,
+                "nvd": nvd,
+            }, ensure_ascii=False) + "\n")
+            print(f"[{index}/{len(records)}] {kev['cveID']}", flush=True)
+    print(json.dumps({"records": len(records), "nvd_enriched": enriched, "nvd_missing": missing}, indent=2))
+    print(f"Raw documents saved to {args.output}")
 
 
 if __name__ == "__main__":

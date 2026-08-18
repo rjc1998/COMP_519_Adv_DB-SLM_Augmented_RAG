@@ -1,656 +1,456 @@
 {
-  "seen": [
-    {
-      "id": "seen_001",
-      "split": "seen",
-      "question": "In Resident Evil 6, what gameplay mechanic takes the place of the Merchant and Item Management systems from Resident Evil 4 and Resident Evil 5?",
-      "reference_answer": "Skills, a new mechanic bought with Skill Points, replace the Merchant and Item Management systems.",
-      "fact_date": "2012-10-02",
-      "evidence_chunk_ids": [
-        2564
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Skills"
-      ]
-    },
-    {
-      "id": "seen_002",
-      "split": "seen",
-      "question": "In Resident Evil 5, what must happen for two characters to perform a Chain Melee Attack?",
-      "reference_answer": "Two characters must successively attack the same stunned enemy.",
-      "fact_date": "2009-03-13",
-      "evidence_chunk_ids": [
-        5138
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Melee_(RE5)"
-      ]
-    },
-    {
-      "id": "seen_003",
-      "split": "seen",
-      "question": "In Resident Evil 4, what must a player do to unlock the Handcannon?",
-      "reference_answer": "The player must obtain a 5-star rank with all characters on all stages in the Mercenaries minigame.",
-      "fact_date": "2005-01-11",
-      "evidence_chunk_ids": [
-        1523
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Unlockables_in_Resident_Evil_4"
-      ]
-    },
-    {
-      "id": "seen_004",
-      "split": "seen",
-      "question": "How was the Plaga Type 3 created according to Resident Evil lore?",
-      "reference_answer": "Tricell implanted a subordinate-strain Plaga with a gene from a control-strain Plaga.",
-      "fact_date": "2009-03-13",
-      "evidence_chunk_ids": [
-        1423
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Plaga_Type_3"
-      ]
-    },
-    {
-      "id": "seen_005",
-      "split": "seen",
-      "question": "What was Sheva Alomar praised for during her BSAA training?",
-      "reference_answer": "She was praised for her marksmanship and martial arts.",
-      "fact_date": "2009-03-13",
-      "evidence_chunk_ids": [
-        2580
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Sheva_Alomar"
-      ]
-    },
-    {
-      "id": "seen_006",
-      "split": "seen",
-      "question": "According to Resident Evil 6 lore, when was the Enhanced C-Virus created relative to Jake Muller's acquisition?",
-      "reference_answer": "It was created after six months of research at a Lanshiang facility, following Jake Muller's acquisition in December 2012.",
-      "fact_date": "2012-10-02",
-      "evidence_chunk_ids": [
-        2200
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Chrysalid_Virus"
-      ]
-    },
-    {
-      "id": "seen_007",
-      "split": "seen",
-      "question": "Who inspired Henry Travis's expeditions to Africa, which led to Tricell's early history?",
-      "reference_answer": "Sir David Livingstone inspired Henry Travis's expeditions.",
-      "fact_date": "2009-03-13",
-      "evidence_chunk_ids": [
-        969
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/TRICELL"
-      ]
-    },
-    {
-      "id": "seen_008",
-      "split": "seen",
-      "question": "How many volumes made up Henry Travis's book series, the Natural History Conspectus?",
-      "reference_answer": "It was a 72-volume book series.",
-      "fact_date": "2009-03-13",
-      "evidence_chunk_ids": [
-        1599
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Natural_History_Conspectus"
-      ]
-    },
-    {
-      "id": "seen_009",
-      "split": "seen",
-      "question": "According to Resident Evil: The Umbrella Chronicles, who gave Ada Wong her Hookshot?",
-      "reference_answer": "Albert Wesker gave it to her as a gift to help her escape with the G-virus sample.",
-      "fact_date": "2007-11-13",
-      "evidence_chunk_ids": [
-        2868
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Ada%27s_Hookshot"
-      ]
-    },
-    {
-      "id": "seen_010",
-      "split": "seen",
-      "question": "In Resident Evil Village, what key item does Ethan obtain after placing the breaker key in the circuit breaker during the House Beneviento fetus scene?",
-      "reference_answer": "He obtains the Relief of a Child.",
-      "fact_date": "2021-05-07",
-      "evidence_chunk_ids": [
-        3963
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Resident_Evil_Village/gameplay"
-      ]
-    },
-    {
-      "id": "seen_011",
-      "split": "seen",
-      "question": "In the Resident Evil 3 remake, what status effect can Jill Valentine be inflicted with if hit by Drain Deimos's special attack?",
-      "reference_answer": "She can be inflicted with the \"Parasite\" status effect, which can be cured with green herbs.",
-      "fact_date": "2020-04-03",
-      "evidence_chunk_ids": [
-        1810
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Health"
-      ]
-    },
-    {
-      "id": "seen_012",
-      "split": "seen",
-      "question": "In the original Resident Evil 3, what tool is needed to open the locker containing the fire hook at Grill 13?",
-      "reference_answer": "A Lockpick is needed to open the locker.",
-      "fact_date": "1999-09-22",
-      "evidence_chunk_ids": [
-        945
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Downtown/Restaurant"
-      ]
-    },
-    {
-      "id": "seen_013",
-      "split": "seen",
-      "question": "What is the Parking Lot road part of Ennerdale Street referred to as in Resident Evil 3: Nemesis?",
-      "reference_answer": "It is referred to as E. 63rd St.",
-      "fact_date": "1999-09-22",
-      "evidence_chunk_ids": [
-        981
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Ennerdale_Street"
-      ]
-    },
-    {
-      "id": "seen_014",
-      "split": "seen",
-      "question": "During the final battle of Resident Evil 5, what does Wesker say he will unleash into the atmosphere?",
-      "reference_answer": "He says he will unleash Uroboros into the atmosphere.",
-      "fact_date": "2009-03-13",
-      "evidence_chunk_ids": [
-        1744
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Sky-high_Skirmish"
-      ]
-    },
-    {
-      "id": "seen_015",
-      "split": "seen",
-      "question": "In Resident Evil 7, how was Eveline able to project her thoughts to people elsewhere on the Baker ranch?",
-      "reference_answer": "She used the mycelia growing in the walls and ground around the ranch.",
-      "fact_date": "2017-01-24",
-      "evidence_chunk_ids": [
-        3539
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Mold"
-      ]
-    },
-    {
-      "id": "seen_016",
-      "split": "seen",
-      "question": "Which two item types stack with no limit in Resident Evil 7's inventory system?",
-      "reference_answer": "Antique Coins and Cassette Tapes stack with no limit.",
-      "fact_date": "2017-01-24",
-      "evidence_chunk_ids": [
-        3723
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Inventory_(RE7)"
-      ]
-    },
-    {
-      "id": "seen_017",
-      "split": "seen",
-      "question": "In Resident Evil 5, how much damage do gold, white, and brown eggs deal when thrown at an enemy?",
-      "reference_answer": "Each egg deals 300 damage.",
-      "fact_date": "2009-03-13",
-      "evidence_chunk_ids": [
-        1249
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Eggs"
-      ]
-    },
-    {
-      "id": "seen_018",
-      "split": "seen",
-      "question": "How much less damage does the Instigator Majini in Resident Evil 5 take compared to a regular town Majini?",
-      "reference_answer": "It takes 20% less damage.",
-      "fact_date": "2009-03-13",
-      "evidence_chunk_ids": [
-        1500
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Instigator_Majini"
-      ]
-    },
-    {
-      "id": "seen_019",
-      "split": "seen",
-      "question": "What enemy type did infected insurgent soldiers become during Edonia's civil war, according to Resident Evil 6 lore?",
-      "reference_answer": "They devolved into the aggressively homicidal J'avo.",
-      "fact_date": "2012-10-02",
-      "evidence_chunk_ids": [
-        2210
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Edonia_Republic"
-      ]
-    },
-    {
-      "id": "seen_020",
-      "split": "seen",
-      "question": "By what year was Jake Muller operating in South America with his mercenary unit, according to his Resident Evil 6 backstory?",
-      "reference_answer": "By 2009 he was operating in South America.",
-      "fact_date": "2012-10-02",
-      "evidence_chunk_ids": [
-        2526
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Jake_Muller"
-      ]
-    },
-    {
-      "id": "seen_021",
-      "split": "seen",
-      "question": "Who is the only known candidate to have survived Project W with enhanced superhuman abilities?",
-      "reference_answer": "Dr. Albert Wesker is the only known candidate to survive with enhanced abilities.",
-      "fact_date": "2009-03-13",
-      "evidence_chunk_ids": [
-        4296
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Superhuman"
-      ]
-    },
-    {
-      "id": "seen_022",
-      "split": "seen",
-      "question": "On what date did Brandon Bailey's expedition team confirm the existence of the Progenitor Virus?",
-      "reference_answer": "They dubbed the virus \"Progenitor\" on 3 December 1966.",
-      "fact_date": "2021-05-07",
-      "evidence_chunk_ids": [
-        1381
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Brandon_Bailey"
-      ]
-    },
-    {
-      "id": "seen_023",
-      "split": "seen",
-      "question": "In what year did Miranda give birth to her daughter Eva, according to Resident Evil Village's lore?",
-      "reference_answer": "She gave birth to Eva in 1909.",
-      "fact_date": "2021-05-07",
-      "evidence_chunk_ids": [
-        3971
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Miranda"
-      ]
-    },
-    {
-      "id": "seen_024",
-      "split": "seen",
-      "question": "As of May 19, 2021, what review score did the Trauma Pack DLC hold on Steam?",
-      "reference_answer": "It held a 22% Mostly Negative score out of 392 reviews.",
-      "fact_date": "2021-05-19",
-      "evidence_chunk_ids": [
-        4158
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Trauma_Pack"
-      ]
-    },
-    {
-      "id": "seen_025",
-      "split": "seen",
-      "question": "In the Lost in Nightmares DLC for Resident Evil 5, what weapon does Jill retrieve after crossing to the other side of the main foyer's second story?",
-      "reference_answer": "She retrieves a shotgun.",
-      "fact_date": "2011-02-01",
-      "evidence_chunk_ids": [
-        1628
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Lost_in_Nightmares"
-      ]
-    }
-  ],
-  "unseen": [
-    {
-      "id": "unseen_001",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, whose melee system is primarily knife-based rather than featuring Leon's extensive unarmed contextual moveset?",
-      "reference_answer": "Grace Ashcroft's melee system is primarily knife-based.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        5153
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Melee_(Requiem)"
-      ]
-    },
-    {
-      "id": "unseen_002",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, which character can craft 12.7x55mm Ammo?",
-      "reference_answer": "Only Grace can craft 12.7x55mm Ammo.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4816
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/12.7x55mm_Ammo"
-      ]
-    },
-    {
-      "id": "unseen_003",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, where does Grace return the Requiem magnum to Leon?",
-      "reference_answer": "She returns it in the Water Treatment Facility behind Rhodes Hill Chronic Care Center, after The Girl is killed there.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4525
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Requiem_(Magnum)"
-      ]
-    },
-    {
-      "id": "unseen_004",
-      "split": "unseen",
-      "question": "According to Resident Evil Requiem director Nakanishi, what percentage of players chose the third-person perspective for Leon's campaign on their first playthrough?",
-      "reference_answer": "90% of players chose the third-person perspective for Leon's campaign.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4441
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Resident_Evil_Requiem/gameplay"
-      ]
-    },
-    {
-      "id": "unseen_005",
-      "split": "unseen",
-      "question": "Unlike Resident Evil 7: Biohazard, what gameplay system does Resident Evil Requiem include for weapons?",
-      "reference_answer": "It includes a weapon improvement/upgrade system.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        5115
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Weapons_(Requiem)"
-      ]
-    },
-    {
-      "id": "unseen_006",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, what item does the enemy Selena Corey drop upon defeat?",
-      "reference_answer": "She drops an antique coin.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4649
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Selena_Corey"
-      ]
-    },
-    {
-      "id": "unseen_007",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, how many joint plugs are there throughout the Basement of the Care Center?",
-      "reference_answer": "There are three joint plugs.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4823
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Joint_Plug_(Requiem)"
-      ]
-    },
-    {
-      "id": "unseen_008",
-      "split": "unseen",
-      "question": "According to Resident Evil Requiem, on what date was the Hound Wolf Squad deployed into the Raccoon City quarantine zone alongside BSAA forces?",
-      "reference_answer": "They were deployed on October 9, 2026.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        3990
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Hound_Wolf_Squad"
-      ]
-    },
-    {
-      "id": "unseen_009",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, how many bullets can a single box of Machine Gun Ammo hold?",
-      "reference_answer": "A single box can carry up to 100 bullets.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4815
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Machine_Gun_Ammo_(Requiem)"
-      ]
-    },
-    {
-      "id": "unseen_010",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, how many upgrades does it take to raise Grace Ashcroft's maximum health from 800 to 1200?",
-      "reference_answer": "It takes four upgrades.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        5021
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Health_(Requiem)"
-      ]
-    },
-    {
-      "id": "unseen_011",
-      "split": "unseen",
-      "question": "Which actor provided the English voice and motion capture for Oswell E. Spencer in Resident Evil Requiem?",
-      "reference_answer": "James Clyde (James Daniel McCallum Clyde) provided the voice and motion capture.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4730
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/James_Clyde"
-      ]
-    },
-    {
-      "id": "unseen_012",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, where is the lockpick located in the Custodian's Office on Care Center 1F?",
-      "reference_answer": "It is inside the left locker on the east side.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4654
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Lockpick_(Requiem)"
-      ]
-    },
-    {
-      "id": "unseen_013",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, how does a player unlock Grace's Report file?",
-      "reference_answer": "By clearing the game and choosing to release Elpis.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4628
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Grace%27s_Report"
-      ]
-    },
-    {
-      "id": "unseen_014",
-      "split": "unseen",
-      "question": "On what date did Kōshi Nakanishi first reveal he was working on the Resident Evil game that would later be identified as Resident Evil Requiem?",
-      "reference_answer": "He revealed it on July 1, 2024, at CAPCOM NEXT – Summer 2024.",
-      "fact_date": "2024-07-01",
-      "evidence_chunk_ids": [
-        2872
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/K%C5%8Dshi_Nakanishi"
-      ]
-    },
-    {
-      "id": "unseen_015",
-      "split": "unseen",
-      "question": "Which actor voiced BSAA Commando D, Operator, and members of the Elite Guards in Resident Evil Requiem?",
-      "reference_answer": "Bentley Kalu voiced those roles.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4737
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Bentley_Kalu"
-      ]
-    },
-    {
-      "id": "unseen_016",
-      "split": "unseen",
-      "question": "Which actor provided the English voice and motion capture for BSAA Commando C and Researcher B in Resident Evil Requiem?",
-      "reference_answer": "Derek Hagen provided the voice and motion capture.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4736
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Derek_Hagen"
-      ]
-    },
-    {
-      "id": "unseen_017",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, what does the R.I.P. Knife produce more of than the Makeshift Knife or Hunting Knife?",
-      "reference_answer": "It produces double or triple the usual amount of infected blood when used to kill an enemy.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4809
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/R.I.P._Knife"
-      ]
-    },
-    {
-      "id": "unseen_018",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, whose personal weapon is the Ghost Grudge magnum?",
-      "reference_answer": "It is Victor Gideon's personal weapon.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4711
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Ghost_Grudge"
-      ]
-    },
-    {
-      "id": "unseen_019",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem's Standard mode, what is the total coin value of all items available for purchase in the Parlor with Antique Coins?",
-      "reference_answer": "The total value is 17 coins.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4847
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Antique_Coin_(Requiem)"
-      ]
-    },
-    {
-      "id": "unseen_020",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, which role did voice actor Nick Apostolides provide motion capture for?",
-      "reference_answer": "He provided motion capture for one of the FBI agents in the intro inside the FBI office building.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        3887
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Nick_Apostolides"
-      ]
-    },
-    {
-      "id": "unseen_021",
-      "split": "unseen",
-      "question": "Which actor voiced Researcher A in Resident Evil Requiem?",
-      "reference_answer": "Alec Newman voiced Researcher A.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4738
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Alec_Newman"
-      ]
-    },
-    {
-      "id": "unseen_022",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, on what date did the Nurse at Rhodes Hill Chronic Care Center receive Leon Kennedy?",
-      "reference_answer": "She received him on the night of October 8, 2026.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4480
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Nurse_(Requiem)"
-      ]
-    },
-    {
-      "id": "unseen_023",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, which character is unable to interact with the Typewriter to use Ink Ribbons?",
-      "reference_answer": "Leon cannot interact with the Typewriter.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4849
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Ink_Ribbon_(Requiem)"
-      ]
-    },
-    {
-      "id": "unseen_024",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, what happens to the Hatchet's durability if it is used to parry a Chainsaw attack?",
-      "reference_answer": "The Hatchet's durability becomes fully depleted.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4724
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Chainsaw_(Requiem)"
-      ]
-    },
-    {
-      "id": "unseen_025",
-      "split": "unseen",
-      "question": "In Resident Evil Requiem, what report did Andrew Hughes compile that was later accessed by DSO agents Leon Kennedy and Sherry Birkin?",
-      "reference_answer": "He compiled a report on Victor Gideon.",
-      "fact_date": "2026-02-27",
-      "evidence_chunk_ids": [
-        4743
-      ],
-      "source_urls": [
-        "https://residentevil.fandom.com/wiki/Andrew_Hughes"
-      ]
-    }
-  ]
+"seen": [
+{
+"id": "seen_001",
+"split": "seen",
+"question": "What weakness classification did CISA assign to CVE-2022-47986?",
+"reference_answer": "CISA classified CVE-2022-47986 as CWE-502.",
+"fact_date": "2023-02-21",
+"evidence_chunk_ids": [6711],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_002",
+"split": "seen",
+"question": "What type of security impact does CISA describe for CVE-2021-40444 in Microsoft MSHTML?",
+"reference_answer": "CISA describes CVE-2021-40444 as allowing remote code execution in Microsoft MSHTML.",
+"fact_date": "2021-11-03",
+"evidence_chunk_ids": [7913],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_003",
+"split": "seen",
+"question": "According to CISA, what kind of memory flaw is CVE-2021-21148 in Chromium V8?",
+"reference_answer": "CVE-2021-21148 is a heap buffer overflow vulnerability in Google Chromium V8.",
+"fact_date": "2021-11-03",
+"evidence_chunk_ids": [8078],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_004",
+"split": "seen",
+"question": "Which CWE identifiers does CISA list for CVE-2022-3723?",
+"reference_answer": "CISA lists CWE-122 and CWE-843 for CVE-2022-3723.",
+"fact_date": "2022-10-28",
+"evidence_chunk_ids": [6785],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_005",
+"split": "seen",
+"question": "How can CVE-2009-1151 lead to code execution in phpMyAdmin according to CISA?",
+"reference_answer": "A crafted POST request can fool the setup script into placing arbitrary PHP code in the generated configuration file.",
+"fact_date": "2022-03-25",
+"evidence_chunk_ids": [7465],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_006",
+"split": "seen",
+"question": "What input can trigger the Apache Struts 1 vulnerability CVE-2017-9791?",
+"reference_answer": "A malicious field value passed in a raw message to ActionMessage can trigger the issue and may allow remote code execution.",
+"fact_date": "2022-02-10",
+"evidence_chunk_ids": [7751],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_007",
+"split": "seen",
+"question": "Where is the command injection flaw CVE-2018-6961 located in VMware SD-WAN Edge?",
+"reference_answer": "CISA says the command injection flaw is in the local web UI component of VMware SD-WAN Edge by VeloCloud.",
+"fact_date": "2022-03-25",
+"evidence_chunk_ids": [7391],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_008",
+"split": "seen",
+"question": "What information may a malicious application disclose by exploiting CVE-2020-27950?",
+"reference_answer": "A malicious application may disclose kernel memory.",
+"fact_date": "2021-11-03",
+"evidence_chunk_ids": [8192],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_009",
+"split": "seen",
+"question": "What action does CISA require for CVE-2015-3113 affecting Adobe Flash Player?",
+"reference_answer": "CISA says the end-of-life product should be disconnected if it is still in use.",
+"fact_date": "2022-04-13",
+"evidence_chunk_ids": [7222],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_010",
+"split": "seen",
+"question": "What remediation due date did CISA set for CVE-2012-0518?",
+"reference_answer": "The CISA remediation due date for CVE-2012-0518 was 2022-04-18.",
+"fact_date": "2022-03-28",
+"evidence_chunk_ids": [7334],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_011",
+"split": "seen",
+"question": "What causes the privilege escalation vulnerability CVE-2022-22960 in the affected VMware products?",
+"reference_answer": "CISA attributes the privilege escalation vulnerability to improper permissions in support scripts.",
+"fact_date": "2022-04-15",
+"evidence_chunk_ids": [7191],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_012",
+"split": "seen",
+"question": "What does CISA report about ransomware use of CVE-2021-20016?",
+"reference_answer": "CISA marks CVE-2021-20016 as known to be used in ransomware campaigns.",
+"fact_date": "2021-11-03",
+"evidence_chunk_ids": [8091],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_013",
+"split": "seen",
+"question": "What weakness classification does CISA give CVE-2021-1906?",
+"reference_answer": "CISA classifies CVE-2021-1906 as CWE-390.",
+"fact_date": "2021-11-03",
+"evidence_chunk_ids": [8092],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_014",
+"split": "seen",
+"question": "Under what exposure condition does CISA say the SQL injection vulnerability CVE-2020-12271 can arise in Sophos SFOS?",
+"reference_answer": "CISA says the issue applies when the administration HTTPS service or User Portal is exposed on the WAN zone.",
+"fact_date": "2021-11-03",
+"evidence_chunk_ids": [8248],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_015",
+"split": "seen",
+"question": "In whose security context can code execute if CVE-2021-21017 is exploited?",
+"reference_answer": "CISA says code execution can occur in the context of the current user.",
+"fact_date": "2021-11-03",
+"evidence_chunk_ids": [8080],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_016",
+"split": "seen",
+"question": "What file-related effect does CISA describe for CVE-2016-3715 in ImageMagick?",
+"reference_answer": "CISA says the vulnerability can allow users to delete files through ImageMagick's ephemeral pseudo protocol.",
+"fact_date": "2021-11-03",
+"evidence_chunk_ids": [8449],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_017",
+"split": "seen",
+"question": "Which request parameter is identified in CISA's description of CVE-2020-10987 as enabling system-command execution?",
+"reference_answer": "CISA identifies the deviceName POST parameter.",
+"fact_date": "2021-11-03",
+"evidence_chunk_ids": [8258],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_018",
+"split": "seen",
+"question": "What weakness category does CISA assign to CVE-2019-10068 in Kentico Xperience?",
+"reference_answer": "CISA assigns CVE-2019-10068 to CWE-502.",
+"fact_date": "2022-03-25",
+"evidence_chunk_ids": [7381],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_019",
+"split": "seen",
+"question": "What coding consequence can result from the data-sanitization flaw in CVE-2019-6340?",
+"reference_answer": "CISA says the flaw can lead to arbitrary PHP code execution in some cases.",
+"fact_date": "2022-03-25",
+"evidence_chunk_ids": [7367],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_020",
+"split": "seen",
+"question": "What privilege can an unauthenticated user obtain before executing code via CVE-2019-4716?",
+"reference_answer": "CISA says an unauthenticated user can log in as admin before executing code as root or SYSTEM through TM1 scripting.",
+"fact_date": "2021-11-03",
+"evidence_chunk_ids": [8312],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_021",
+"split": "seen",
+"question": "What two Trend Micro product lines are identified by CISA as affected by CVE-2020-8599?",
+"reference_answer": "CISA identifies Trend Micro Apex One and OfficeScan as affected.",
+"fact_date": "2021-11-03",
+"evidence_chunk_ids": [8126],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_022",
+"split": "seen",
+"question": "What does CISA say an attacker can overwrite by exploiting CVE-2022-27924 in Zimbra Collaboration Suite?",
+"reference_answer": "An attacker can inject memcache commands that overwrite arbitrary cached entries.",
+"fact_date": "2022-08-04",
+"evidence_chunk_ids": [6901],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_023",
+"split": "seen",
+"question": "What component does CISA identify as the location of the pre-authentication remote code execution flaw CVE-2023-0669?",
+"reference_answer": "CISA identifies the License Response Servlet in Fortra GoAnywhere MFT.",
+"fact_date": "2023-02-10",
+"evidence_chunk_ids": [6727],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_024",
+"split": "seen",
+"question": "In what Exim function does CISA locate the buffer overflow CVE-2018-6789?",
+"reference_answer": "CISA locates the buffer overflow in the base64d function used by the SMTP listener.",
+"fact_date": "2021-11-03",
+"evidence_chunk_ids": [8385],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "seen_025",
+"split": "seen",
+"question": "What versions does CISA describe as vulnerable to unauthenticated remote code execution under CVE-2021-44077?",
+"reference_answer": "CISA lists ServiceDesk Plus before 11306, ServiceDesk Plus MSP before 10530, and SupportCenter Plus before 11014.",
+"fact_date": "2021-12-01",
+"evidence_chunk_ids": [7887],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+}
+],
+"unseen": [
+{
+"id": "unseen_001",
+"split": "unseen",
+"question": "What weakness classification did CISA assign to CVE-2025-53690?",
+"reference_answer": "CISA classified CVE-2025-53690 as CWE-502.",
+"fact_date": "2025-09-04",
+"evidence_chunk_ids": [5661],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_002",
+"split": "unseen",
+"question": "What prerequisite access does CISA say an attacker needs to exploit CVE-2023-41179?",
+"reference_answer": "CISA says an attacker must first obtain administrative console access on the target system.",
+"fact_date": "2023-09-21",
+"evidence_chunk_ids": [6475],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_003",
+"split": "unseen",
+"question": "What weakness classification does CISA list for CVE-2023-46805?",
+"reference_answer": "CISA lists CVE-2023-46805 as CWE-287.",
+"fact_date": "2024-01-10",
+"evidence_chunk_ids": [6354],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_004",
+"split": "unseen",
+"question": "What weakness category does CISA assign to CVE-2025-14611?",
+"reference_answer": "CISA assigns CVE-2025-14611 to CWE-798.",
+"fact_date": "2025-12-15",
+"evidence_chunk_ids": [5536],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_005",
+"split": "unseen",
+"question": "What impact does CISA describe for CVE-2024-13159 in Ivanti Endpoint Manager?",
+"reference_answer": "CISA says the absolute path traversal vulnerability can let a remote unauthenticated attacker leak sensitive information.",
+"fact_date": "2025-03-10",
+"evidence_chunk_ids": [5902],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_006",
+"split": "unseen",
+"question": "What kind of attack does CISA say CVE-2025-24054 enables over a network?",
+"reference_answer": "CISA says CVE-2025-24054 allows an unauthorized attacker to perform spoofing over a network.",
+"fact_date": "2025-04-17",
+"evidence_chunk_ids": [5840],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_007",
+"split": "unseen",
+"question": "What specific service or port does CISA say may be disabled as a mitigation for CVE-2023-29552?",
+"reference_answer": "CISA says SLP service or port 427/UDP may be disabled on systems running on untrusted networks.",
+"fact_date": "2023-11-08",
+"evidence_chunk_ids": [6426],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_008",
+"split": "unseen",
+"question": "What remediation due date did CISA set for CVE-2024-43093?",
+"reference_answer": "CISA set the remediation due date for CVE-2024-43093 to 2024-11-28.",
+"fact_date": "2024-11-07",
+"evidence_chunk_ids": [6073],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_009",
+"split": "unseen",
+"question": "What does CISA report about ransomware use of CVE-2023-47246?",
+"reference_answer": "CISA marks CVE-2023-47246 as known to be used in ransomware campaigns.",
+"fact_date": "2023-11-13",
+"evidence_chunk_ids": [6414],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_010",
+"split": "unseen",
+"question": "Under what authentication condition does CISA say CVE-2025-64328 can be exploited?",
+"reference_answer": "CISA describes CVE-2025-64328 as a post-authentication command injection that can be exploited by an authenticated known user.",
+"fact_date": "2026-02-03",
+"evidence_chunk_ids": [5478],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_011",
+"split": "unseen",
+"question": "What weakness classification does CISA give CVE-2023-43208?",
+"reference_answer": "CISA classifies CVE-2023-43208 as CWE-502.",
+"fact_date": "2024-05-20",
+"evidence_chunk_ids": [6259],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_012",
+"split": "unseen",
+"question": "What type of vulnerability does CISA identify in CVE-2024-30040?",
+"reference_answer": "CISA identifies CVE-2024-30040 as a Microsoft Windows MSHTML Platform security feature bypass vulnerability.",
+"fact_date": "2024-05-14",
+"evidence_chunk_ids": [6269],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_013",
+"split": "unseen",
+"question": "What content processing scenario does CISA say can trigger code execution through CVE-2025-31200?",
+"reference_answer": "CISA says code execution can occur when an affected Apple product processes an audio stream in a maliciously crafted media file.",
+"fact_date": "2025-04-17",
+"evidence_chunk_ids": [5838],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_014",
+"split": "unseen",
+"question": "Which API path does CISA mention in its description of CVE-2024-50603?",
+"reference_answer": "CISA mentions the /v1/api path in its description of the Aviatrix Controllers command injection vulnerability.",
+"fact_date": "2025-01-16",
+"evidence_chunk_ids": [5982],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_015",
+"split": "unseen",
+"question": "What database-related impact does CISA describe for CVE-2026-72898?",
+"reference_answer": "CISA says an unauthenticated remote attacker can inject arbitrary SQL into the Metabase application database.",
+"fact_date": "2026-08-11",
+"evidence_chunk_ids": [5162],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_016",
+"split": "unseen",
+"question": "On what date did CISA add CVE-2023-2033 to the Known Exploited Vulnerabilities catalog?",
+"reference_answer": "CISA added CVE-2023-2033 to the KEV catalog on 2023-04-17.",
+"fact_date": "2023-04-17",
+"evidence_chunk_ids": [6647],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_017",
+"split": "unseen",
+"question": "What consequence does CISA describe when maliciously crafted web content is processed under CVE-2024-44308?",
+"reference_answer": "CISA says processing maliciously crafted web content may lead to arbitrary code execution.",
+"fact_date": "2024-11-21",
+"evidence_chunk_ids": [6040],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_018",
+"split": "unseen",
+"question": "What local security impact does CISA describe for CVE-2025-32706?",
+"reference_answer": "CISA says an authorized attacker can elevate privileges locally by exploiting the CLFS driver heap-based buffer overflow.",
+"fact_date": "2025-05-13",
+"evidence_chunk_ids": [5802],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_019",
+"split": "unseen",
+"question": "What weakness classification did CISA assign to CVE-2023-4346?",
+"reference_answer": "CISA classified CVE-2023-4346 as CWE-645.",
+"fact_date": "2026-07-15",
+"evidence_chunk_ids": [5206],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_020",
+"split": "unseen",
+"question": "What does CISA report about ransomware use of CVE-2024-38094?",
+"reference_answer": "CISA marks CVE-2024-38094 as known to be used in ransomware campaigns.",
+"fact_date": "2024-10-22",
+"evidence_chunk_ids": [6087],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_021",
+"split": "unseen",
+"question": "What remediation action does CISA require for CVE-2023-36802?",
+"reference_answer": "CISA requires applying mitigations per vendor instructions or discontinuing use of the product if mitigations are unavailable.",
+"fact_date": "2023-09-12",
+"evidence_chunk_ids": [6496],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_022",
+"split": "unseen",
+"question": "What security consequence does CISA associate with the deserialization flaw CVE-2024-28986?",
+"reference_answer": "CISA says the deserialization of untrusted data vulnerability could allow remote code execution.",
+"fact_date": "2024-08-15",
+"evidence_chunk_ids": [6181],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_023",
+"split": "unseen",
+"question": "What weakness classification does CISA list for CVE-2023-38203?",
+"reference_answer": "CISA lists CVE-2023-38203 as CWE-502.",
+"fact_date": "2024-01-08",
+"evidence_chunk_ids": [6359],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_024",
+"split": "unseen",
+"question": "What remediation due date did CISA set for CVE-2025-5086?",
+"reference_answer": "CISA set the remediation due date for CVE-2025-5086 to 2025-10-02.",
+"fact_date": "2025-09-11",
+"evidence_chunk_ids": [5660],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+},
+{
+"id": "unseen_025",
+"split": "unseen",
+"question": "What access condition does CISA describe for an unauthenticated attacker exploiting CVE-2023-46747?",
+"reference_answer": "CISA says the attacker needs network access to the BIG-IP system through the management port and/or self IP addresses.",
+"fact_date": "2023-10-31",
+"evidence_chunk_ids": [6433],
+"source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+}
+]
 }

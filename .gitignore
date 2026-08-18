@@ -1,0 +1,11 @@
+.env
+.venv/
+.build/
+__pycache__/
+*.py[cod]
+
+# Generated corpus and evaluation artifacts
+data/raw/
+data/processed/
+data/results/
+data/questions/generated_prompts/

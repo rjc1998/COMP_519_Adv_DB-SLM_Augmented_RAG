@@ -1,11 +1,4 @@
-"""Clean, section-chunk, and deduplicate raw Resident Evil wiki documents.
-
-Input is the JSON Lines output from ``fetch_documents.py``. Output is another
-JSON Lines file containing database-ready text chunks and provenance fields.
-The implementation favors real wiki section and paragraph boundaries; it only
-splits by words when one source paragraph is itself too large.
-"""
-
+"""Convert CISA KEV and NVD records into focused, auditable text chunks."""
 from __future__ import annotations
 
 import argparse
@@ -13,298 +6,274 @@ import hashlib
 import json
 import re
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Iterator
-from dataclasses import dataclass
+from collections.abc import Iterator
 from datetime import date
 from pathlib import Path
 from typing import Any
 
-from bs4 import BeautifulSoup, Tag
-
-
 SPACE_RE = re.compile(r"\s+")
-WORD_RE = re.compile(r"\b[\w'-]+\b", flags=re.UNICODE)
-SKIP_SECTIONS = {
-    "sources",
-    "references",
-    "external links",
-    "gallery",
-    "navigation",
-    "bibliography",
-}
-REMOVE_SELECTORS = (
-    "script, style, noscript, figure, .mw-editsection, .reference, "
-    ".navbox, .toc, .gallery, .noprint"
-)
-
-
-@dataclass(frozen=True)
-class TextBlock:
-    """A cleaned paragraph or list item and its nearest section heading."""
-
-    section_title: str
-    text: str
+WORD_RE = re.compile(r"\b[\w'.:/-]+\b", flags=re.UNICODE)
+CUTOFF = date(2023, 3, 31)
 
 
 def normalize_space(text: str) -> str:
-    """Collapse display whitespace while retaining readable Unicode text."""
-    return SPACE_RE.sub(" ", text).strip()
+    """Collapse source formatting into stable display text."""
+    return SPACE_RE.sub(" ", str(text)).strip()
 
 
 def normalized_words(text: str) -> list[str]:
-    """Return lowercase word tokens used for sizing and deduplication."""
+    """Return lowercase lexical tokens for sizing and deduplication."""
     return [match.group(0).casefold() for match in WORD_RE.finditer(text)]
 
 
-def extract_blocks(html: str) -> list[TextBlock]:
-    """Extract useful headings, paragraphs, and list items from article HTML."""
-    soup = BeautifulSoup(html, "html.parser")
-    for unwanted in soup.select(REMOVE_SELECTORS):
-        unwanted.decompose()
-
-    content = soup.select_one(".mw-parser-output") or soup
-    current_section = "Introduction"
-    blocks: list[TextBlock] = []
-
-    for element in content.find_all(["h2", "h3", "h4", "p", "li"]):
-        if not isinstance(element, Tag):
-            continue
-        # Navigation tables and infoboxes contain repeated site-wide text.
-        if element.find_parent("table") is not None:
-            continue
-
-        text = normalize_space(element.get_text(" ", strip=True))
-        if not text:
-            continue
-        if element.name in {"h2", "h3", "h4"}:
-            current_section = text.removesuffix("[edit]").strip()
-            continue
-        if current_section.casefold() in SKIP_SECTIONS:
-            continue
-        # Ignore nested list parents because their child items are processed
-        # separately and would otherwise duplicate the same words.
-        if element.name == "li" and element.find(["ul", "ol"], recursive=False):
-            continue
-        if len(normalized_words(text)) >= 3:
-            blocks.append(TextBlock(current_section, text))
-
-    return blocks
-
-
 def split_oversized_block(text: str, max_words: int) -> list[str]:
-    """Split an exceptional oversized paragraph into bounded token windows."""
+    """Split a long structured field into bounded lexical windows."""
     matches = list(WORD_RE.finditer(text))
     if len(matches) <= max_words:
         return [text]
-    pieces = []
-    for start in range(0, len(matches), max_words):
-        window = matches[start : start + max_words]
-        pieces.append(text[window[0].start() : window[-1].end()])
-    return pieces
+    return [
+        text[window[0].start():window[-1].end()]
+        for start in range(0, len(matches), max_words)
+        if (window := matches[start:start + max_words])
+    ]
 
 
 def trailing_words(text: str, count: int) -> str:
-    """Return a suffix containing at most ``count`` lexical tokens."""
+    """Return a suffix containing no more than count lexical tokens."""
     matches = list(WORD_RE.finditer(text))
-    if not matches:
-        return ""
-    return text[matches[max(0, len(matches) - count)].start() :].strip()
+    return text[matches[max(0, len(matches) - count)].start():].strip() if matches else ""
 
 
-def chunk_section(
-    paragraphs: list[str],
-    target_words: int,
-    max_words: int,
-    overlap_words: int,
-) -> Iterator[str]:
-    """Combine paragraphs into chunks while preserving their boundaries."""
-    # Reserve room for overlap so a split paragraph plus its inherited suffix
-    # still obeys the complete chunk maximum.
-    paragraph_limit = max_words - overlap_words
-    expanded = [
-        piece
-        for paragraph in paragraphs
-        for piece in split_oversized_block(paragraph, paragraph_limit)
-    ]
+def chunk_section(paragraphs: list[str], target_words: int, max_words: int, overlap_words: int) -> Iterator[str]:
+    """Combine structured paragraphs while respecting limits and overlap."""
+    expanded = [piece for paragraph in paragraphs for piece in split_oversized_block(paragraph, max_words - overlap_words)]
     current: list[str] = []
-    current_count = 0
-
+    count = 0
+    has_new_content = False
     for paragraph in expanded:
         paragraph_count = len(normalized_words(paragraph))
-        if current and current_count + paragraph_count > max_words:
+        if current and count + paragraph_count > max_words:
             completed = "\n\n".join(current)
             yield completed
             overlap = trailing_words(completed, overlap_words)
             current = [overlap, paragraph] if overlap else [paragraph]
-            current_count = len(normalized_words(overlap)) + paragraph_count
+            count = len(normalized_words(overlap)) + paragraph_count
+            has_new_content = True
         else:
             current.append(paragraph)
-            current_count += paragraph_count
-
-        if current_count >= target_words:
+            count += paragraph_count
+            has_new_content = True
+        if count >= target_words:
             completed = "\n\n".join(current)
             yield completed
             overlap = trailing_words(completed, overlap_words)
             current = [overlap] if overlap else []
-            current_count = len(normalized_words(overlap))
-
-    # Do not discard a short final fragment; merge behavior across section
-    # boundaries would erase section provenance. The caller applies min size.
-    if current and current_count > overlap_words:
+            count = len(normalized_words(overlap))
+            has_new_content = False
+    if current and has_new_content:
         yield "\n\n".join(current)
 
 
-def build_document_chunks(
-    document: dict[str, Any],
-    target_words: int,
-    max_words: int,
-    overlap_words: int,
-    min_words: int,
-) -> Iterator[dict[str, Any]]:
-    """Turn one raw document into provenance-rich section chunks."""
-    by_section: dict[str, list[str]] = defaultdict(list)
-    for block in extract_blocks(document["html"]):
-        by_section[block.section_title].append(block.text)
+def english_description(nvd: dict[str, Any] | None) -> str | None:
+    """Select NVD's English CVE description when available."""
+    for item in (nvd or {}).get("descriptions", []):
+        if item.get("lang") == "en" and item.get("value"):
+            return normalize_space(item["value"])
+    return None
 
-    chunk_index = 0
-    for section_title, paragraphs in by_section.items():
-        for body in chunk_section(paragraphs, target_words, max_words, overlap_words):
-            if len(normalized_words(body)) < min_words:
-                continue
-            display_text = f"{document['title']} — {section_title}\n\n{body}"
-            yield {
-                "text": display_text,
-                "dedup_text": body,
-                "source_date": document["source_date"],
-                "source_url": document["source_url"],
-                "source_title": document["title"],
-                "section_title": section_title,
-                "chunk_index": chunk_index,
-            }
-            chunk_index += 1
+
+def metric_summary(nvd: dict[str, Any] | None) -> list[str]:
+    """Flatten available CVSS metrics without assuming one schema version."""
+    summaries = []
+    metrics = (nvd or {}).get("metrics", {})
+    for family in ("cvssMetricV40", "cvssMetricV31", "cvssMetricV30", "cvssMetricV2"):
+        for metric in metrics.get(family, []):
+            data = metric.get("cvssData", {})
+            parts = [f"CVSS version {data.get('version', 'unknown')}"]
+            if data.get("baseScore") is not None:
+                parts.append(f"base score {data['baseScore']}")
+            if data.get("baseSeverity") or metric.get("baseSeverity"):
+                parts.append(f"severity {data.get('baseSeverity') or metric.get('baseSeverity')}")
+            if data.get("vectorString"):
+                parts.append(f"vector {data['vectorString']}")
+            summaries.append(", ".join(parts) + ".")
+    return summaries
+
+
+def weaknesses(nvd: dict[str, Any] | None) -> list[str]:
+    """Extract distinct English CWE identifiers and descriptions."""
+    values = []
+    for weakness in (nvd or {}).get("weaknesses", []):
+        for item in weakness.get("description", []):
+            value = normalize_space(item.get("value", ""))
+            if item.get("lang") == "en" and value and value not in values:
+                values.append(value)
+    return values
+
+
+def cpe_criteria(nvd: dict[str, Any] | None) -> list[str]:
+    """Recursively extract unique affected CPE match criteria."""
+    found: list[str] = []
+    def visit(node: Any) -> None:
+        if isinstance(node, dict):
+            for match in node.get("cpeMatch", []):
+                criteria = match.get("criteria")
+                if criteria and criteria not in found:
+                    found.append(criteria)
+            for value in node.values():
+                visit(value)
+        elif isinstance(node, list):
+            for value in node:
+                visit(value)
+    visit((nvd or {}).get("configurations", []))
+    return found
+
+
+def reference_urls(nvd: dict[str, Any] | None) -> list[str]:
+    """Return distinct NVD reference URLs in source order."""
+    return list(dict.fromkeys(item["url"] for item in (nvd or {}).get("references", []) if item.get("url")))
+
+
+def structured_sections(document: dict[str, Any]) -> dict[str, list[str]]:
+    """Create human-readable sections from one joined KEV/NVD record."""
+    kev, nvd = document["kev"], document.get("nvd")
+    sections: dict[str, list[str]] = {
+        "CISA vulnerability profile": [
+            f"{kev['cveID']} affects {kev['vendorProject']} {kev['product']}. {kev['vulnerabilityName']}.",
+            normalize_space(kev["shortDescription"]),
+            f"CISA added this vulnerability to the Known Exploited Vulnerabilities catalog on {kev['dateAdded']}.",
+        ],
+        "CISA required response": [
+            f"Required action: {normalize_space(kev['requiredAction'])}",
+            f"Remediation due date: {kev['dueDate']}.",
+            f"Known use in ransomware campaigns: {kev['knownRansomwareCampaignUse']}.",
+        ],
+    }
+    kev_cwes = [normalize_space(value) for value in kev.get("cwes", []) if normalize_space(value)]
+    if kev_cwes:
+        sections["CISA vulnerability profile"].append(
+            f"CISA weakness classifications: {', '.join(kev_cwes)}."
+        )
+    if kev.get("notes"):
+        sections["CISA required response"].append(f"CISA notes: {normalize_space(kev['notes'])}")
+    description = english_description(nvd)
+    technical = ([f"NVD description: {description}"] if description else []) + metric_summary(nvd)
+    cwes = weaknesses(nvd)
+    if cwes:
+        technical.append(f"Weakness classifications: {', '.join(cwes)}.")
+    if nvd:
+        technical.append(f"NVD published: {nvd.get('published', 'unknown')}. Last modified: {nvd.get('lastModified', 'unknown')}.")
+    cpes = cpe_criteria(nvd)
+    if cpes:
+        technical.extend(["Affected CPE criteria:", *cpes[:10]])
+    refs = reference_urls(nvd)
+    if refs:
+        technical.extend(["Selected NVD reference URLs:", *refs[:6]])
+    if technical:
+        sections["NVD technical context"] = technical
+    return sections
 
 
 class NearDuplicateFilter:
-    """Remove exact and near duplicates using word-shingle Jaccard similarity."""
-
-    def __init__(self, threshold: float = 0.90, shingle_size: int = 5) -> None:
-        self.threshold = threshold
-        self.shingle_size = shingle_size
+    """Reject exact and high-overlap chunks using word-shingle Jaccard."""
+    def __init__(self, threshold: float = .90, shingle_size: int = 5) -> None:
+        self.threshold, self.shingle_size = threshold, shingle_size
         self.hashes: set[str] = set()
         self.shingle_sets: list[set[str]] = []
-        self.inverted_index: dict[str, set[int]] = defaultdict(set)
-
-    def _shingles(self, text: str) -> set[str]:
-        words = normalized_words(text)
-        if len(words) < self.shingle_size:
-            return {" ".join(words)}
-        return {
-            " ".join(words[index : index + self.shingle_size])
-            for index in range(len(words) - self.shingle_size + 1)
-        }
+        self.index: dict[str, set[int]] = defaultdict(set)
 
     def accept(self, text: str) -> tuple[bool, str]:
-        """Return acceptance and the canonical SHA-256 content hash."""
+        """Return whether text is unique and its stable SHA-256 hash."""
         canonical = " ".join(normalized_words(text))
-        content_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+        content_hash = hashlib.sha256(canonical.encode()).hexdigest()
         if content_hash in self.hashes:
             return False, content_hash
-
-        shingles = self._shingles(text)
-        shared_counts: Counter[int] = Counter()
+        words = normalized_words(text)
+        shingles = {" ".join(words[i:i+self.shingle_size]) for i in range(max(1, len(words)-self.shingle_size+1))} or {canonical}
+        candidates: Counter[int] = Counter()
         for shingle in shingles:
-            shared_counts.update(self.inverted_index.get(shingle, ()))
-
-        for candidate_id, shared in shared_counts.items():
-            candidate = self.shingle_sets[candidate_id]
-            union_size = len(shingles) + len(candidate) - shared
-            if union_size and shared / union_size >= self.threshold:
+            candidates.update(self.index.get(shingle, ()))
+        for candidate_id, shared in candidates.items():
+            other = self.shingle_sets[candidate_id]
+            if shared / (len(shingles) + len(other) - shared) >= self.threshold:
                 return False, content_hash
-
         new_id = len(self.shingle_sets)
         self.shingle_sets.append(shingles)
         for shingle in shingles:
-            self.inverted_index[shingle].add(new_id)
+            self.index[shingle].add(new_id)
         self.hashes.add(content_hash)
         return True, content_hash
 
 
-def read_jsonl(path: Path) -> Iterator[dict[str, Any]]:
-    """Read JSONL with line-numbered errors suitable for data debugging."""
-    with path.open("r", encoding="utf-8") as input_file:
-        for line_number, line in enumerate(input_file, start=1):
-            if not line.strip():
+def build_document_chunks(document: dict[str, Any], target_words: int, max_words: int, overlap_words: int, min_words: int) -> Iterator[dict[str, Any]]:
+    """Yield database-ready chunks for one vulnerability."""
+    kev = document["kev"]
+    metadata = {
+        "cve_id": kev["cveID"], "vendor": kev["vendorProject"], "product": kev["product"],
+        "date_added": kev["dateAdded"], "due_date": kev["dueDate"],
+        "ransomware_use": kev["knownRansomwareCampaignUse"],
+        "era": "unseen" if date.fromisoformat(kev["dateAdded"]) > CUTOFF else "seen",
+        "nvd_enriched": document.get("nvd") is not None,
+        "cwes": list(dict.fromkeys(kev.get("cwes", []) + weaknesses(document.get("nvd")))),
+        "nvd_url": f"https://nvd.nist.gov/vuln/detail/{kev['cveID']}",
+    }
+    chunk_index = 0
+    for section, paragraphs in structured_sections(document).items():
+        for body in chunk_section(paragraphs, target_words, max_words, overlap_words):
+            text = f"{document['source_title']} — {section}\n\n{body}"
+            if len(normalized_words(text)) < min_words:
                 continue
-            try:
-                yield json.loads(line)
-            except json.JSONDecodeError as error:
-                raise ValueError(f"Invalid JSON on {path}:{line_number}") from error
+            source_url = metadata["nvd_url"] if section.startswith("NVD") else document["source_url"]
+            yield {"corpus_key": document["corpus_key"], "external_id": document["external_id"],
+                   "text": text, "dedup_text": text, "source_date": document["source_date"],
+                   "source_url": source_url, "source_title": document["source_title"],
+                   "section_title": section, "chunk_index": chunk_index, "metadata": metadata}
+            chunk_index += 1
 
 
-def validate_settings(args: argparse.Namespace) -> None:
-    """Reject chunk settings that violate the guide or algorithm assumptions."""
-    if not 20 <= args.overlap_words <= 50:
-        raise SystemExit("--overlap-words must be within the guide's 20–50 range")
-    if not 0 < args.min_words < args.target_words <= args.max_words:
-        raise SystemExit("require 0 < min_words < target_words <= max_words")
-    if args.max_words <= args.overlap_words:
-        raise SystemExit("--max-words must be greater than --overlap-words")
+def read_jsonl(path: Path) -> Iterator[dict[str, Any]]:
+    """Read JSONL with line-numbered validation errors."""
+    with path.open(encoding="utf-8") as source:
+        for number, line in enumerate(source, 1):
+            if line.strip():
+                try: yield json.loads(line)
+                except json.JSONDecodeError as error: raise ValueError(f"Invalid JSON on {path}:{number}") from error
 
 
 def parse_args() -> argparse.Namespace:
-    """Parse command-line options."""
+    """Parse preprocessing settings."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=Path("data/processed/resident_evil_requiem_chunks.jsonl"),
-    )
-    parser.add_argument("--corpus-start", type=date.fromisoformat, default=date(2023, 4, 1))
-    parser.add_argument("--target-words", type=int, default=250)
-    parser.add_argument("--max-words", type=int, default=350)
-    parser.add_argument("--min-words", type=int, default=40)
-    parser.add_argument("--overlap-words", type=int, default=35)
-    parser.add_argument("--dedup-threshold", type=float, default=0.90)
+    parser.add_argument("--output", type=Path, default=Path("data/processed/cisa_kev_chunks.jsonl"))
+    parser.add_argument("--target-words", type=int, default=130)
+    parser.add_argument("--max-words", type=int, default=220)
+    parser.add_argument("--min-words", type=int, default=18)
+    parser.add_argument("--overlap-words", type=int, default=25)
+    parser.add_argument("--dedup-threshold", type=float, default=.92)
     return parser.parse_args()
 
 
 def main() -> None:
-    """Preprocess raw documents and report auditable filtering counts."""
+    """Preprocess all raw records and print auditable counts."""
     args = parse_args()
-    validate_settings(args)
-    if not 0 < args.dedup_threshold <= 1:
-        raise SystemExit("--dedup-threshold must be in (0, 1]")
-
-    counts: Counter[str] = Counter()
-    deduplicator = NearDuplicateFilter(args.dedup_threshold)
+    if not 20 <= args.overlap_words <= 50 or not 0 < args.min_words < args.target_words <= args.max_words:
+        raise SystemExit("require overlap 20–50 and 0 < min < target <= max")
+    dedup, counts = NearDuplicateFilter(args.dedup_threshold), Counter()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-
-    with args.output.open("w", encoding="utf-8") as output_file:
+    with args.output.open("w", encoding="utf-8") as output:
         for document in read_jsonl(args.input):
             counts["documents_read"] += 1
-            if date.fromisoformat(document["source_date"]) < args.corpus_start:
-                counts["documents_before_cutoff"] += 1
-                continue
-            for chunk in build_document_chunks(
-                document,
-                args.target_words,
-                args.max_words,
-                args.overlap_words,
-                args.min_words,
-            ):
+            counts[f"documents_{'unseen' if date.fromisoformat(document['source_date']) > CUTOFF else 'seen'}"] += 1
+            for chunk in build_document_chunks(document, args.target_words, args.max_words, args.overlap_words, args.min_words):
                 counts["chunks_created"] += 1
-                accepted, content_hash = deduplicator.accept(chunk.pop("dedup_text"))
+                accepted, digest = dedup.accept(chunk.pop("dedup_text"))
                 if not accepted:
                     counts["chunks_deduplicated"] += 1
                     continue
-                chunk["content_hash"] = content_hash
-                output_file.write(json.dumps(chunk, ensure_ascii=False) + "\n")
+                chunk["content_hash"] = digest
+                output.write(json.dumps(chunk, ensure_ascii=False) + "\n")
                 counts["chunks_written"] += 1
-
-    print(json.dumps(dict(counts), indent=2))
-    print(f"Processed chunks saved to {args.output}")
+    print(json.dumps(dict(counts), indent=2)); print(f"Processed chunks saved to {args.output}")
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == "__main__": main()

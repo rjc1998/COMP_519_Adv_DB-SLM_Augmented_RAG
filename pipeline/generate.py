@@ -178,6 +178,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--timeout", type=float, default=300.0)
     parser.add_argument("--database-url", default=os.getenv("DATABASE_URL"))
     parser.add_argument("--embedding-model", default=MODEL_NAME)
+    parser.add_argument("--corpus-key", default="cisa_kev")
     parser.add_argument("--device", default="auto")
     parser.add_argument("--local-files-only", action="store_true")
     parser.add_argument("--json", action="store_true", dest="as_json")
@@ -202,6 +203,7 @@ def main() -> None:
             model_name=args.embedding_model,
             device=args.device,
             local_files_only=args.local_files_only,
+            corpus_key=args.corpus_key,
         )
 
     result = generate_answer(
