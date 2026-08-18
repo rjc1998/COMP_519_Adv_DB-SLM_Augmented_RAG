@@ -1,0 +1,7 @@
+# HTML parsing for MediaWiki API output
+beautifulsoup4>=4.12,<5
+
+# Embedding model and PostgreSQL driver
+sentence-transformers>=3.3,<4
+psycopg[binary]>=3.2,<4
+python-dotenv>=1.0,<2

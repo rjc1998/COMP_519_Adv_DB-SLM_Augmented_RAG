@@ -1,0 +1,656 @@
+{
+  "seen": [
+    {
+      "id": "seen_001",
+      "split": "seen",
+      "question": "In Resident Evil 6, what gameplay mechanic takes the place of the Merchant and Item Management systems from Resident Evil 4 and Resident Evil 5?",
+      "reference_answer": "Skills, a new mechanic bought with Skill Points, replace the Merchant and Item Management systems.",
+      "fact_date": "2012-10-02",
+      "evidence_chunk_ids": [
+        2564
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Skills"
+      ]
+    },
+    {
+      "id": "seen_002",
+      "split": "seen",
+      "question": "In Resident Evil 5, what must happen for two characters to perform a Chain Melee Attack?",
+      "reference_answer": "Two characters must successively attack the same stunned enemy.",
+      "fact_date": "2009-03-13",
+      "evidence_chunk_ids": [
+        5138
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Melee_(RE5)"
+      ]
+    },
+    {
+      "id": "seen_003",
+      "split": "seen",
+      "question": "In Resident Evil 4, what must a player do to unlock the Handcannon?",
+      "reference_answer": "The player must obtain a 5-star rank with all characters on all stages in the Mercenaries minigame.",
+      "fact_date": "2005-01-11",
+      "evidence_chunk_ids": [
+        1523
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Unlockables_in_Resident_Evil_4"
+      ]
+    },
+    {
+      "id": "seen_004",
+      "split": "seen",
+      "question": "How was the Plaga Type 3 created according to Resident Evil lore?",
+      "reference_answer": "Tricell implanted a subordinate-strain Plaga with a gene from a control-strain Plaga.",
+      "fact_date": "2009-03-13",
+      "evidence_chunk_ids": [
+        1423
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Plaga_Type_3"
+      ]
+    },
+    {
+      "id": "seen_005",
+      "split": "seen",
+      "question": "What was Sheva Alomar praised for during her BSAA training?",
+      "reference_answer": "She was praised for her marksmanship and martial arts.",
+      "fact_date": "2009-03-13",
+      "evidence_chunk_ids": [
+        2580
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Sheva_Alomar"
+      ]
+    },
+    {
+      "id": "seen_006",
+      "split": "seen",
+      "question": "According to Resident Evil 6 lore, when was the Enhanced C-Virus created relative to Jake Muller's acquisition?",
+      "reference_answer": "It was created after six months of research at a Lanshiang facility, following Jake Muller's acquisition in December 2012.",
+      "fact_date": "2012-10-02",
+      "evidence_chunk_ids": [
+        2200
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Chrysalid_Virus"
+      ]
+    },
+    {
+      "id": "seen_007",
+      "split": "seen",
+      "question": "Who inspired Henry Travis's expeditions to Africa, which led to Tricell's early history?",
+      "reference_answer": "Sir David Livingstone inspired Henry Travis's expeditions.",
+      "fact_date": "2009-03-13",
+      "evidence_chunk_ids": [
+        969
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/TRICELL"
+      ]
+    },
+    {
+      "id": "seen_008",
+      "split": "seen",
+      "question": "How many volumes made up Henry Travis's book series, the Natural History Conspectus?",
+      "reference_answer": "It was a 72-volume book series.",
+      "fact_date": "2009-03-13",
+      "evidence_chunk_ids": [
+        1599
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Natural_History_Conspectus"
+      ]
+    },
+    {
+      "id": "seen_009",
+      "split": "seen",
+      "question": "According to Resident Evil: The Umbrella Chronicles, who gave Ada Wong her Hookshot?",
+      "reference_answer": "Albert Wesker gave it to her as a gift to help her escape with the G-virus sample.",
+      "fact_date": "2007-11-13",
+      "evidence_chunk_ids": [
+        2868
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Ada%27s_Hookshot"
+      ]
+    },
+    {
+      "id": "seen_010",
+      "split": "seen",
+      "question": "In Resident Evil Village, what key item does Ethan obtain after placing the breaker key in the circuit breaker during the House Beneviento fetus scene?",
+      "reference_answer": "He obtains the Relief of a Child.",
+      "fact_date": "2021-05-07",
+      "evidence_chunk_ids": [
+        3963
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Resident_Evil_Village/gameplay"
+      ]
+    },
+    {
+      "id": "seen_011",
+      "split": "seen",
+      "question": "In the Resident Evil 3 remake, what status effect can Jill Valentine be inflicted with if hit by Drain Deimos's special attack?",
+      "reference_answer": "She can be inflicted with the \"Parasite\" status effect, which can be cured with green herbs.",
+      "fact_date": "2020-04-03",
+      "evidence_chunk_ids": [
+        1810
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Health"
+      ]
+    },
+    {
+      "id": "seen_012",
+      "split": "seen",
+      "question": "In the original Resident Evil 3, what tool is needed to open the locker containing the fire hook at Grill 13?",
+      "reference_answer": "A Lockpick is needed to open the locker.",
+      "fact_date": "1999-09-22",
+      "evidence_chunk_ids": [
+        945
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Downtown/Restaurant"
+      ]
+    },
+    {
+      "id": "seen_013",
+      "split": "seen",
+      "question": "What is the Parking Lot road part of Ennerdale Street referred to as in Resident Evil 3: Nemesis?",
+      "reference_answer": "It is referred to as E. 63rd St.",
+      "fact_date": "1999-09-22",
+      "evidence_chunk_ids": [
+        981
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Ennerdale_Street"
+      ]
+    },
+    {
+      "id": "seen_014",
+      "split": "seen",
+      "question": "During the final battle of Resident Evil 5, what does Wesker say he will unleash into the atmosphere?",
+      "reference_answer": "He says he will unleash Uroboros into the atmosphere.",
+      "fact_date": "2009-03-13",
+      "evidence_chunk_ids": [
+        1744
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Sky-high_Skirmish"
+      ]
+    },
+    {
+      "id": "seen_015",
+      "split": "seen",
+      "question": "In Resident Evil 7, how was Eveline able to project her thoughts to people elsewhere on the Baker ranch?",
+      "reference_answer": "She used the mycelia growing in the walls and ground around the ranch.",
+      "fact_date": "2017-01-24",
+      "evidence_chunk_ids": [
+        3539
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Mold"
+      ]
+    },
+    {
+      "id": "seen_016",
+      "split": "seen",
+      "question": "Which two item types stack with no limit in Resident Evil 7's inventory system?",
+      "reference_answer": "Antique Coins and Cassette Tapes stack with no limit.",
+      "fact_date": "2017-01-24",
+      "evidence_chunk_ids": [
+        3723
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Inventory_(RE7)"
+      ]
+    },
+    {
+      "id": "seen_017",
+      "split": "seen",
+      "question": "In Resident Evil 5, how much damage do gold, white, and brown eggs deal when thrown at an enemy?",
+      "reference_answer": "Each egg deals 300 damage.",
+      "fact_date": "2009-03-13",
+      "evidence_chunk_ids": [
+        1249
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Eggs"
+      ]
+    },
+    {
+      "id": "seen_018",
+      "split": "seen",
+      "question": "How much less damage does the Instigator Majini in Resident Evil 5 take compared to a regular town Majini?",
+      "reference_answer": "It takes 20% less damage.",
+      "fact_date": "2009-03-13",
+      "evidence_chunk_ids": [
+        1500
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Instigator_Majini"
+      ]
+    },
+    {
+      "id": "seen_019",
+      "split": "seen",
+      "question": "What enemy type did infected insurgent soldiers become during Edonia's civil war, according to Resident Evil 6 lore?",
+      "reference_answer": "They devolved into the aggressively homicidal J'avo.",
+      "fact_date": "2012-10-02",
+      "evidence_chunk_ids": [
+        2210
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Edonia_Republic"
+      ]
+    },
+    {
+      "id": "seen_020",
+      "split": "seen",
+      "question": "By what year was Jake Muller operating in South America with his mercenary unit, according to his Resident Evil 6 backstory?",
+      "reference_answer": "By 2009 he was operating in South America.",
+      "fact_date": "2012-10-02",
+      "evidence_chunk_ids": [
+        2526
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Jake_Muller"
+      ]
+    },
+    {
+      "id": "seen_021",
+      "split": "seen",
+      "question": "Who is the only known candidate to have survived Project W with enhanced superhuman abilities?",
+      "reference_answer": "Dr. Albert Wesker is the only known candidate to survive with enhanced abilities.",
+      "fact_date": "2009-03-13",
+      "evidence_chunk_ids": [
+        4296
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Superhuman"
+      ]
+    },
+    {
+      "id": "seen_022",
+      "split": "seen",
+      "question": "On what date did Brandon Bailey's expedition team confirm the existence of the Progenitor Virus?",
+      "reference_answer": "They dubbed the virus \"Progenitor\" on 3 December 1966.",
+      "fact_date": "2021-05-07",
+      "evidence_chunk_ids": [
+        1381
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Brandon_Bailey"
+      ]
+    },
+    {
+      "id": "seen_023",
+      "split": "seen",
+      "question": "In what year did Miranda give birth to her daughter Eva, according to Resident Evil Village's lore?",
+      "reference_answer": "She gave birth to Eva in 1909.",
+      "fact_date": "2021-05-07",
+      "evidence_chunk_ids": [
+        3971
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Miranda"
+      ]
+    },
+    {
+      "id": "seen_024",
+      "split": "seen",
+      "question": "As of May 19, 2021, what review score did the Trauma Pack DLC hold on Steam?",
+      "reference_answer": "It held a 22% Mostly Negative score out of 392 reviews.",
+      "fact_date": "2021-05-19",
+      "evidence_chunk_ids": [
+        4158
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Trauma_Pack"
+      ]
+    },
+    {
+      "id": "seen_025",
+      "split": "seen",
+      "question": "In the Lost in Nightmares DLC for Resident Evil 5, what weapon does Jill retrieve after crossing to the other side of the main foyer's second story?",
+      "reference_answer": "She retrieves a shotgun.",
+      "fact_date": "2011-02-01",
+      "evidence_chunk_ids": [
+        1628
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Lost_in_Nightmares"
+      ]
+    }
+  ],
+  "unseen": [
+    {
+      "id": "unseen_001",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, whose melee system is primarily knife-based rather than featuring Leon's extensive unarmed contextual moveset?",
+      "reference_answer": "Grace Ashcroft's melee system is primarily knife-based.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        5153
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Melee_(Requiem)"
+      ]
+    },
+    {
+      "id": "unseen_002",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, which character can craft 12.7x55mm Ammo?",
+      "reference_answer": "Only Grace can craft 12.7x55mm Ammo.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4816
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/12.7x55mm_Ammo"
+      ]
+    },
+    {
+      "id": "unseen_003",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, where does Grace return the Requiem magnum to Leon?",
+      "reference_answer": "She returns it in the Water Treatment Facility behind Rhodes Hill Chronic Care Center, after The Girl is killed there.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4525
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Requiem_(Magnum)"
+      ]
+    },
+    {
+      "id": "unseen_004",
+      "split": "unseen",
+      "question": "According to Resident Evil Requiem director Nakanishi, what percentage of players chose the third-person perspective for Leon's campaign on their first playthrough?",
+      "reference_answer": "90% of players chose the third-person perspective for Leon's campaign.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4441
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Resident_Evil_Requiem/gameplay"
+      ]
+    },
+    {
+      "id": "unseen_005",
+      "split": "unseen",
+      "question": "Unlike Resident Evil 7: Biohazard, what gameplay system does Resident Evil Requiem include for weapons?",
+      "reference_answer": "It includes a weapon improvement/upgrade system.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        5115
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Weapons_(Requiem)"
+      ]
+    },
+    {
+      "id": "unseen_006",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, what item does the enemy Selena Corey drop upon defeat?",
+      "reference_answer": "She drops an antique coin.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4649
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Selena_Corey"
+      ]
+    },
+    {
+      "id": "unseen_007",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, how many joint plugs are there throughout the Basement of the Care Center?",
+      "reference_answer": "There are three joint plugs.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4823
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Joint_Plug_(Requiem)"
+      ]
+    },
+    {
+      "id": "unseen_008",
+      "split": "unseen",
+      "question": "According to Resident Evil Requiem, on what date was the Hound Wolf Squad deployed into the Raccoon City quarantine zone alongside BSAA forces?",
+      "reference_answer": "They were deployed on October 9, 2026.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        3990
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Hound_Wolf_Squad"
+      ]
+    },
+    {
+      "id": "unseen_009",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, how many bullets can a single box of Machine Gun Ammo hold?",
+      "reference_answer": "A single box can carry up to 100 bullets.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4815
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Machine_Gun_Ammo_(Requiem)"
+      ]
+    },
+    {
+      "id": "unseen_010",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, how many upgrades does it take to raise Grace Ashcroft's maximum health from 800 to 1200?",
+      "reference_answer": "It takes four upgrades.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        5021
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Health_(Requiem)"
+      ]
+    },
+    {
+      "id": "unseen_011",
+      "split": "unseen",
+      "question": "Which actor provided the English voice and motion capture for Oswell E. Spencer in Resident Evil Requiem?",
+      "reference_answer": "James Clyde (James Daniel McCallum Clyde) provided the voice and motion capture.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4730
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/James_Clyde"
+      ]
+    },
+    {
+      "id": "unseen_012",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, where is the lockpick located in the Custodian's Office on Care Center 1F?",
+      "reference_answer": "It is inside the left locker on the east side.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4654
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Lockpick_(Requiem)"
+      ]
+    },
+    {
+      "id": "unseen_013",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, how does a player unlock Grace's Report file?",
+      "reference_answer": "By clearing the game and choosing to release Elpis.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4628
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Grace%27s_Report"
+      ]
+    },
+    {
+      "id": "unseen_014",
+      "split": "unseen",
+      "question": "On what date did Kōshi Nakanishi first reveal he was working on the Resident Evil game that would later be identified as Resident Evil Requiem?",
+      "reference_answer": "He revealed it on July 1, 2024, at CAPCOM NEXT – Summer 2024.",
+      "fact_date": "2024-07-01",
+      "evidence_chunk_ids": [
+        2872
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/K%C5%8Dshi_Nakanishi"
+      ]
+    },
+    {
+      "id": "unseen_015",
+      "split": "unseen",
+      "question": "Which actor voiced BSAA Commando D, Operator, and members of the Elite Guards in Resident Evil Requiem?",
+      "reference_answer": "Bentley Kalu voiced those roles.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4737
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Bentley_Kalu"
+      ]
+    },
+    {
+      "id": "unseen_016",
+      "split": "unseen",
+      "question": "Which actor provided the English voice and motion capture for BSAA Commando C and Researcher B in Resident Evil Requiem?",
+      "reference_answer": "Derek Hagen provided the voice and motion capture.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4736
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Derek_Hagen"
+      ]
+    },
+    {
+      "id": "unseen_017",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, what does the R.I.P. Knife produce more of than the Makeshift Knife or Hunting Knife?",
+      "reference_answer": "It produces double or triple the usual amount of infected blood when used to kill an enemy.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4809
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/R.I.P._Knife"
+      ]
+    },
+    {
+      "id": "unseen_018",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, whose personal weapon is the Ghost Grudge magnum?",
+      "reference_answer": "It is Victor Gideon's personal weapon.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4711
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Ghost_Grudge"
+      ]
+    },
+    {
+      "id": "unseen_019",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem's Standard mode, what is the total coin value of all items available for purchase in the Parlor with Antique Coins?",
+      "reference_answer": "The total value is 17 coins.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4847
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Antique_Coin_(Requiem)"
+      ]
+    },
+    {
+      "id": "unseen_020",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, which role did voice actor Nick Apostolides provide motion capture for?",
+      "reference_answer": "He provided motion capture for one of the FBI agents in the intro inside the FBI office building.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        3887
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Nick_Apostolides"
+      ]
+    },
+    {
+      "id": "unseen_021",
+      "split": "unseen",
+      "question": "Which actor voiced Researcher A in Resident Evil Requiem?",
+      "reference_answer": "Alec Newman voiced Researcher A.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4738
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Alec_Newman"
+      ]
+    },
+    {
+      "id": "unseen_022",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, on what date did the Nurse at Rhodes Hill Chronic Care Center receive Leon Kennedy?",
+      "reference_answer": "She received him on the night of October 8, 2026.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4480
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Nurse_(Requiem)"
+      ]
+    },
+    {
+      "id": "unseen_023",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, which character is unable to interact with the Typewriter to use Ink Ribbons?",
+      "reference_answer": "Leon cannot interact with the Typewriter.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4849
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Ink_Ribbon_(Requiem)"
+      ]
+    },
+    {
+      "id": "unseen_024",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, what happens to the Hatchet's durability if it is used to parry a Chainsaw attack?",
+      "reference_answer": "The Hatchet's durability becomes fully depleted.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4724
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Chainsaw_(Requiem)"
+      ]
+    },
+    {
+      "id": "unseen_025",
+      "split": "unseen",
+      "question": "In Resident Evil Requiem, what report did Andrew Hughes compile that was later accessed by DSO agents Leon Kennedy and Sherry Birkin?",
+      "reference_answer": "He compiled a report on Victor Gideon.",
+      "fact_date": "2026-02-27",
+      "evidence_chunk_ids": [
+        4743
+      ],
+      "source_urls": [
+        "https://residentevil.fandom.com/wiki/Andrew_Hughes"
+      ]
+    }
+  ]
+}
